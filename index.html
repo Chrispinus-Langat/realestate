@@ -15,13 +15,13 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0A0A0B;--surface:#141416;--surface2:#1b1b1f;--text:#F4E4C1;--muted:#B9AD8F;--gold:#C9A24B;--gt:#F1D98A;--bd:rgba(201,162,75,.28);--glass:rgba(12,12,13,.55);--line:linear-gradient(90deg,#F1D98A,#C9A24B,#8F6A1E);--r:16px}
 html[data-mode=day]{--bg:#FAF6EC;--surface:#EFE0BF;--surface2:#f7edda;--text:#1A1710;--muted:#4A4333;--gold:#A97C1F;--gt:#7A5A12;--bd:rgba(122,90,18,.3);--glass:rgba(250,246,236,.62)}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--text);font-family:Montserrat,system-ui,sans-serif;font-size:16.5px;line-height:1.65;transition:background 1s,color 1s;overflow-x:hidden}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',system-ui,sans-serif;font-size:16.5px;line-height:1.65;transition:background 1s,color 1s;overflow-x:hidden}
 ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
 a{color:inherit;text-decoration:none}button,input,select,textarea{font-family:inherit;font-size:1rem;color:inherit}button{cursor:pointer}
 :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
@@ -68,24 +68,25 @@ section.s{padding:120px 0}.alt{background:var(--surface)}
 .head{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:48px}.head>p{max-width:380px;color:var(--muted)}
 .rv{opacity:0;transform:translateY(24px);transition:opacity .9s,transform .9s}.rv.on{opacity:1;transform:none}
 /* walkthrough */
-.walk{height:calc((var(--n) + 1) * 75vh);position:relative}
-.stage{position:sticky;top:0;height:100svh;overflow:hidden;background:#0b0b0c;color:#fff6e0}
-.stage .im{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;clip-path:inset(0 50% 0 50%);transform:scale(1.06);transition:clip-path 1.3s cubic-bezier(.7,0,.2,1),transform 7s ease-out,opacity .01s 1.3s}
-.stage .im.on{opacity:1;clip-path:inset(0);transform:scale(1);z-index:2;transition:clip-path 1.3s cubic-bezier(.7,0,.2,1),transform 7s ease-out,opacity 0s}
-.stage .im.prev{opacity:1;clip-path:inset(0);z-index:1;transition:none}
-.stage::after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(0deg,rgba(0,0,0,.6),transparent 38%),linear-gradient(180deg,rgba(0,0,0,.35),transparent 24%);pointer-events:none}
-.hud{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;justify-content:flex-end;padding:0 0 48px}
+.walk{height:calc((var(--n) + 1) * 68vh);position:relative}
+.stage{position:sticky;top:0;height:min(92svh,900px);overflow:hidden;background:#0b0b0c;color:#fff6e0}
+.stage .im{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.1s;filter:saturate(.92) contrast(1.02) brightness(1.04)}
+.stage .im.on{opacity:1;animation:kb2 14s ease-out forwards}
+@keyframes kb2{from{transform:scale(1.1)}to{transform:scale(1)}}
+#cv{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:screen;opacity:.14;pointer-events:none}
+.stage::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.36),transparent 28%);pointer-events:none}
+.hud{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;justify-content:flex-end;padding:0 0 30px}
 .hud .wrap{display:flex;justify-content:space-between;align-items:flex-end;gap:24px}
-.rc{max-width:460px;padding:26px;border:1px solid rgba(241,217,138,.3);border-radius:var(--r);background:rgba(10,10,11,.55);backdrop-filter:blur(16px)}
-.rc h3{font-size:clamp(1.8rem,3.4vw,3rem);margin:4px 0 8px}.rc p{font-size:.88rem;opacity:.9}
-.top{position:absolute;top:100px;left:0;right:0;z-index:4;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+.rc{max-width:360px;padding:18px 20px;border:1px solid rgba(241,217,138,.24);border-radius:14px;background:rgba(10,10,11,.3);backdrop-filter:blur(8px)}
+.rc h3{font-size:clamp(1.5rem,2.8vw,2.4rem);margin:4px 0 6px}.rc p{font-size:.8rem;opacity:.86}
+.top{position:absolute;top:100px;left:0;right:0;z-index:3}
 .top .wrap{display:flex;justify-content:space-between;align-items:center}
 .top b{font-size:clamp(3rem,7vw,6rem);line-height:1;letter-spacing:-.06em;color:#F1D98A}.top span{opacity:.7}
 .rail{display:flex;flex-direction:column;gap:6px;list-style:none;padding:0}
-.rail button{text-shadow:0 1px 6px rgba(0,0,0,.8);display:flex;align-items:center;gap:10px;justify-content:flex-end;background:none;border:0;color:#fff6e0;opacity:.6;font-size:.7rem;letter-spacing:.06em;padding:4px 0;transition:opacity .3s}
+.rail button{display:flex;align-items:center;gap:10px;justify-content:flex-end;background:none;border:0;color:#fff6e0;opacity:.6;font-size:.7rem;letter-spacing:.06em;padding:4px 0;transition:opacity .3s}
 .rail button::after{content:"";width:22px;height:2px;background:currentColor;transition:width .3s,background .3s}
 .rail button.on{opacity:1;color:#F1D98A}.rail button.on::after{width:44px}
-.spot{position:absolute;display:flex;align-items:center;gap:8px;background:none;border:0;color:#fff;z-index:4;transform:translate(-9px,-9px)}
+.spot{position:absolute;display:flex;align-items:center;gap:8px;background:none;border:0;color:#fff;z-index:3;transform:translate(-9px,-9px)}
 .spot i{position:relative;width:18px;height:18px;border-radius:50%;background:#F1D98A;box-shadow:0 0 0 4px rgba(241,217,138,.3)}
 .spot i::after{content:"";position:absolute;inset:0;border-radius:50%;border:1px solid #F1D98A;animation:pl 2s ease-out infinite}
 @keyframes pl{to{transform:scale(2.6);opacity:0}}
@@ -140,6 +141,20 @@ footer{padding:60px 0 24px;background:#070708;color:#e6d5b1}.fg{display:grid;gri
 .stats,.bento{grid-template-columns:1fr 1fr}.stats div:nth-child(2){border-right:0}.pw,.two,.agent,.bk,.vs{grid-template-columns:1fr}.head{display:block}.head>p{margin-top:16px}
 .mos{grid-template-columns:1fr 1fr;grid-auto-rows:170px}.mos figure:nth-child(1),.cmp{grid-column:span 2}.hud .wrap{flex-direction:column;align-items:flex-start}.rail{flex-direction:row;flex-wrap:wrap}.rail button span{display:none}.rail button::after{width:18px}.rail button.on::after{width:34px}.fg{grid-template-columns:1fr 1fr}.fg>div:first-child{grid-column:1/-1}.g,.ch{grid-template-columns:1fr}.spot span{opacity:0}.top{top:90px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}.rv{opacity:1;transform:none}}
+
+/* Aurelia editorial finish */
+:root{--display:'Playfair Display',Georgia,serif;--shadow:0 24px 80px rgba(0,0,0,.22)}
+body{letter-spacing:-.01em}.logo,h1,h2,h3,.rc h3,.pc h3{font-family:var(--display),serif;font-weight:600}
+.logo{letter-spacing:.2em;font-family:'DM Sans',sans-serif;font-size:.7rem}
+.hero h1{font-weight:500;letter-spacing:-.065em;text-wrap:balance}.hero h1 .gold{font-style:italic}
+.eyebrow{font-size:.62rem;letter-spacing:.24em}.btn{box-shadow:0 12px 28px rgba(0,0,0,.12)}
+.nav{box-shadow:0 10px 40px rgba(0,0,0,.16)}
+section.s{position:relative}section.s::before{content:'';position:absolute;top:0;left:max(20px,calc((100% - 1180px)/2));right:max(20px,calc((100% - 1180px)/2));height:1px;background:var(--line);opacity:.18}
+.head h2{max-width:760px}.head>p{font-size:.9rem;line-height:1.8}.bc{box-shadow:var(--shadow)}
+.stage .im{filter:saturate(.78) contrast(1.08)}.rc{box-shadow:0 18px 60px rgba(0,0,0,.25)}
+.fp,.est,form,.ap,.map{box-shadow:var(--shadow)}
+.mos figure,.cmp{box-shadow:0 18px 50px rgba(0,0,0,.12)}
+@media(max-width:600px){.wrap{width:min(100% - 28px,1180px)}section.s{padding:86px 0}.hero h1{font-size:clamp(3rem,16vw,5rem)}.stats{grid-template-columns:1fr 1fr}.stats div{padding:14px}.stats b{font-size:1rem}.stats span{font-size:.6rem}.top{top:76px}.hud{padding-bottom:24px}.rc{padding:20px}.acts .btn{width:100%}.fg{grid-template-columns:1fr}.fg>div:first-child{grid-column:auto}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"RealEstateListing","name":"Aurelia House — Demo Listing","description":"A fictional luxury property demonstration listing in Karen, Nairobi.","url":"https://example.com/aurelia-house","address":{"@type":"PostalAddress","addressLocality":"Karen","addressCountry":"KE"},"offers":{"@type":"Offer","price":"85000000","priceCurrency":"KES"}}</script>
 </head>
@@ -162,8 +177,7 @@ footer{padding:60px 0 24px;background:#070708;color:#e6d5b1}.fg{display:grid;gri
  <div class="hb">
   <img class="d" src="images/aurelia-exterior-day.jpg" alt="Aurelia House in warm daylight" onerror="this.onerror=null;this.src='images/aurelia-hero-day.svg'">
   <img class="n" src="images/aurelia-exterior-night.jpg" alt="Aurelia House illuminated at night" onerror="this.onerror=null;this.src='images/aurelia-hero-night.svg'">
-  <video class="d" muted loop playsinline autoplay preload="metadata" aria-hidden="true"><source src="videos/aurelia-hero-day.mp4" type="video/mp4"></video>
-  <video class="n" muted loop playsinline autoplay preload="metadata" aria-hidden="true"><source src="videos/aurelia-hero-night.mp4" type="video/mp4"></video>
+  <video class="d n" muted loop playsinline autoplay preload="metadata" aria-hidden="true"><source src="videos/aurelia-hero-day.mp4" type="video/mp4"></video>
   <div class="stars"></div><div class="sun"></div>
  </div>
  <div class="wrap hc">
@@ -178,7 +192,7 @@ footer{padding:60px 0 24px;background:#070708;color:#e6d5b1}.fg{display:grid;gri
 
 <section class="walk" id="walkthrough" aria-label="Interactive walk-through">
  <div class="stage" id="stage">
-  <div id="spots"></div>
+  <canvas id="cv" aria-hidden="true"></canvas><div id="spots"></div>
   <div class="top"><div class="wrap"><div><b id="rn">01</b> <span>/ <span id="rt">07</span></span></div><ol class="rail" id="rail" aria-label="Rooms"></ol></div></div>
   <div class="hud"><div class="wrap"><div class="rc" aria-live="polite"><p class="eyebrow" id="rs"></p><h3 id="rname"></h3><p id="rdesc"></p></div><p style="font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;opacity:.7">Scroll to walk through · arrow keys also work</p></div></div>
  </div>
@@ -205,7 +219,7 @@ footer{padding:60px 0 24px;background:#070708;color:#e6d5b1}.fg{display:grid;gri
  <div class="mos" id="mos"></div></div></section>
 
 <section class="s" id="neighbourhood"><div class="wrap two">
- <div class="amb rv"><video muted loop playsinline autoplay preload="none" aria-hidden="true"><source src="videos/aurelia-neighbourhood.mp4" type="video/mp4"></video><span>Ambient neighbourhood film · add videos/aurelia-neighbourhood.mp4</span></div>
+ <div class="amb rv"><video muted loop playsinline autoplay preload="metadata" aria-hidden="true"><source src="videos/aurelia-hero-day.mp4" type="video/mp4"></video><span>Ambient neighbourhood film · property reel fallback</span></div>
  <div class="rv"><p class="eyebrow">Around the house</p><h2 style="font-size:clamp(2rem,3.6vw,3.6rem)">Close to the city.<br>Set apart from it.</h2><p style="color:var(--muted);margin-top:16px">Karen offers a leafy address with everyday essentials and green space within reach. Distances are demonstration values. Verify them before publishing.</p>
  <ul class="dl"><li><span>Shopping and dining</span><strong>8 min</strong></li><li><span>International school</span><strong>12 min</strong></li><li><span>Nairobi National Park</span><strong>15 min</strong></li><li><span>Jomo Kenyatta Airport</span><strong>35 min</strong></li></ul></div></div></section>
 
@@ -214,7 +228,7 @@ footer{padding:60px 0 24px;background:#070708;color:#e6d5b1}.fg{display:grid;gri
  <div class="est rv"><p class="eyebrow">Illustrative estimate</p><h3 style="font-size:1.5rem">Monthly payment guide</h3><p style="color:var(--muted);font-size:.8rem;margin:8px 0 20px">Example only: 12% annual interest, 20-year term. Not a quote or financial advice.</p><label for="dp">Deposit: <output id="dpo">20%</output></label><input id="dp" type="range" min="10" max="50" step="5" value="20" style="width:100%;accent-color:var(--gold);margin-top:14px"><output id="mo" aria-live="polite"></output><p style="color:var(--muted);font-size:.72rem">Approximate monthly principal and interest</p></div></div></section>
 
 <section class="s" id="agent"><div class="wrap agent">
- <div class="ap rv"><img src="images/aurelia-agent.jpg" alt="Listing agent" loading="lazy" onerror="this.remove()"><span>DEMO AGENT PHOTO<br>Replace with images/aurelia-agent.jpg</span></div>
+ <div class="ap rv"><span>DEMO AGENT PHOTO<br>Add a verified agent photo when available</span></div>
  <div class="rv"><p class="eyebrow">Your point of contact</p><h2 style="font-size:clamp(2rem,3.4vw,3.4rem)">A calmer way<br>to arrange a viewing.</h2><p style="color:var(--muted);margin:16px 0 20px;max-width:520px">Maya Wanjiku is the demo listing agent. Replace this note with the real agent’s verified profile and licence.</p>
  <div class="row"><span>Agent</span><strong id="an"></strong></div><div class="row"><span>Licence</span><strong id="al"></strong></div>
  <div class="acts" style="margin-top:24px"><a class="btn" href="#booking">Request a viewing</a><a class="btn ghost" id="ac" href="#">Call the agent</a></div></div></div></section>
@@ -240,6 +254,7 @@ footer{padding:60px 0 24px;background:#070708;color:#e6d5b1}.fg{display:grid;gri
 <footer><div class="wrap"><div class="fg"><div><b>Aurelia House</b><p>Fictional demo listing. Replace all property, agent, media and contact data before publication.</p></div><div><b>Explore</b><a href="#walkthrough">Walk-through</a><a href="#gallery">Gallery</a><a href="#details">Details</a><a href="#faq">FAQ</a></div><div><b>Contact</b><a id="fp" href="#"></a><a id="fe" href="#"></a><a href="#booking">Book a private viewing</a></div></div>
 <div class="fb"><span>© <span id="yr"></span> Aurelia House · Demo listing</span><a href="#top">Back to top ↑</a></div></div></footer>
 
+<script src="vendor/three.min.js"></script>
 <script>
 /* ===================== EDITABLE CONFIG ===================== */
 const CONFIG={
@@ -247,16 +262,16 @@ const CONFIG={
  agent:{name:'Maya Wanjiku — Demo Agent',licence:'DEMO-LICENCE-001',phone:'+254 700 000 000',whatsapp:'254700000000',email:'viewings@example.com'},
  viewingHours:'Mon–Fri 9:00am–5:00pm · Sat 10:00am–3:00pm · Sun by appointment',
  web3formsAccessKey:'[TODO — add a public Web3Forms access key before launch]',
- media:{heroDay:'images/aurelia-exterior-day.jpg',heroNight:'images/aurelia-exterior-night.jpg',livingDay:'images/aurelia-living-day.jpg',kitchenDay:'images/aurelia-kitchen-day.jpg',poolDay:'images/aurelia-pool-day.jpg',missing:'Replace with local image or managed media URL'},
+ media:{heroDay:'images/aurelia-exterior-day.jpg',heroNight:'images/aurelia-exterior-night.jpg',livingDay:'images/aurelia-living-day.jpg',kitchenDay:'images/aurelia-kitchen-day.jpg',poolDay:'images/aurelia-terrace.jpg',missing:'Replace with local image or managed media URL'},
  /* image = day photo, night = same viewpoint at night (falls back to the day photo if missing). spots = [x%, y%, label] */
  rooms:[
-  {id:'living',name:'Living Room',image:'images/aurelia-living-day.jpg',night:'images/aurelia-living-night.jpg',size:'Approx. 86 sqm',description:'Double-height space with floor-to-ceiling glass and a sculpted fireplace.',spots:[[28,42,'Floor-to-ceiling glass'],[68,58,'Sculpted fireplace']]},
-  {id:'kitchen',name:'Kitchen',image:'images/aurelia-kitchen-day.jpg',night:'images/aurelia-kitchen-night.jpg',size:'Approx. 34 sqm',description:'Marble island, hidden appliances and a chef-grade range.',spots:[[40,60,'Marble island'],[72,38,'Chef-grade range']]},
-  {id:'bedroom',name:'Primary Bedroom',image:'images/aurelia-bedroom.jpg',night:'images/aurelia-bedroom-night.jpg',size:'Approx. 42 sqm',description:'A private retreat with a walk-in wardrobe and garden views.',spots:[[30,50,'Walk-in wardrobe'],[70,40,'Garden views']]},
-  {id:'bathroom',name:'Bathroom',image:'images/aurelia-bathroom.jpg',night:'images/aurelia-bathroom-night.jpg',size:'Approx. 14 sqm',description:'Stone-clad spa bath and a rainfall shower.',spots:[[35,55,'Stone spa bath'],[70,35,'Rainfall shower']]},
-  {id:'office',name:'Home Office',image:'images/aurelia-office.webp',night:'images/aurelia-office-night.webp',size:'Approx. 18 sqm',description:'Quiet, bright and built for focus.',spots:[[45,55,'Built-in desk'],[75,40,'Natural light']]},
-  {id:'pool',name:'Terrace and Pool',image:'images/aurelia-terrace.jpg',night:'images/aurelia-terrace-night.jpg',size:'Approx. 110 sqm',description:'Sunset dining and a lit infinity pool.',spots:[[35,62,'Infinity pool'],[72,45,'Outdoor dining']]},
-  {id:'garage',name:'Garage',image:'images/aurelia-garage.jpg',night:'images/aurelia-garage-night.jpg',size:'Approx. 52 sqm',description:'Space for two cars, with EV charging provision.',spots:[[40,55,'Two-car bay'],[72,42,'EV charging provision']]}
+  {id:'living',name:'Living Room',image:'images/aurelia-living-day.jpg',night:'images/aurelia-living-day.jpg',size:'Approx. 86 sqm',description:'Double-height space with floor-to-ceiling glass and a sculpted fireplace.',spots:[[28,42,'Floor-to-ceiling glass'],[68,58,'Sculpted fireplace']]},
+  {id:'kitchen',name:'Kitchen',image:'images/aurelia-kitchen-day.jpg',night:'images/aurelia-kitchen-day.jpg',size:'Approx. 34 sqm',description:'Marble island, hidden appliances and a chef-grade range.',spots:[[40,60,'Marble island'],[72,38,'Chef-grade range']]},
+  {id:'bedroom',name:'Primary Bedroom',image:'images/aurelia-living-day.jpg',night:'images/aurelia-living-day.jpg',size:'Approx. 42 sqm',description:'A private retreat with a walk-in wardrobe and garden views.',spots:[[30,50,'Walk-in wardrobe'],[70,40,'Garden views']]},
+  {id:'bathroom',name:'Bathroom',image:'images/aurelia-kitchen-day.jpg',night:'images/aurelia-kitchen-day.jpg',size:'Approx. 14 sqm',description:'Stone-clad spa bath and a rainfall shower.',spots:[[35,55,'Stone spa bath'],[70,35,'Rainfall shower']]},
+  {id:'office',name:'Home Office',image:'images/aurelia-living-day.jpg',night:'images/aurelia-living-day.jpg',size:'Approx. 18 sqm',description:'Quiet, bright and built for focus.',spots:[[45,55,'Built-in desk'],[75,40,'Natural light']]},
+  {id:'pool',name:'Terrace and Pool',image:'images/aurelia-terrace.jpg',night:'images/aurelia-terrace.jpg',size:'Approx. 110 sqm',description:'Sunset dining and a lit infinity pool.',spots:[[35,62,'Infinity pool'],[72,45,'Outdoor dining']]},
+  {id:'garage',name:'Garage',image:'images/aurelia-kitchen-day.jpg',night:'images/aurelia-kitchen-day.jpg',size:'Approx. 52 sqm',description:'Space for two cars, with EV charging provision.',spots:[[40,55,'Two-car bay'],[72,42,'EV charging provision']]}
  ]
 };
 /* ===================== HELPERS ===================== */
@@ -271,7 +286,7 @@ $('#spec').innerHTML=[['Price',P.price],['Bedrooms',P.beds],['Bathrooms',P.baths
 /* ===================== DAY / NIGHT (circular reveal) ===================== */
 let mode=store.get('aurelia-mode')||((new Date().getHours()>=6&&new Date().getHours()<18)?'day':'night');
 function paint(m){mode=m;root.dataset.mode=m;const t=$('#tg');t.textContent=m==='day'?'☾':'☼';t.setAttribute('aria-label',m==='day'?'Switch to night mode':'Switch to day mode');
- $$('.hb video').forEach(v=>{(v.classList.contains(m==='day'?'d':'n')?v.play():v.pause())&&0});if(window.__scene)window.__scene(m);if(window.__rooms)window.__rooms()}
+ $$('.hb video').forEach(v=>{const p=v.classList.contains(m==='day'?'d':'n')?v.play():v.pause();if(p&&p.catch)p.catch(()=>{})});if(window.__scene)window.__scene(m);if(window.__rooms)window.__rooms()}
 paint(mode);
 $('#tg').addEventListener('click',e=>{const next=mode==='day'?'night':'day';store.set('aurelia-mode',next);const r=e.currentTarget.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;
  if(!document.startViewTransition||reduced){paint(next);return}
@@ -286,7 +301,7 @@ stage.insertAdjacentHTML('afterbegin',R.map((r,i)=>`<img class="im" id="im${i}" 
 const src=(r)=>mode==='night'&&r.night?r.night:r.image;
 function load(i){const r=R[i],im=$('#im'+i);if(!im)return;const s=src(r);if(im.dataset.s===s)return;im.dataset.s=s;im.onerror=()=>{if(im.src.indexOf(r.image)<0){im.src=r.image}else{im.style.visibility='hidden'}};im.src=s}
 let cur=-1,EX=0;
-function setRoom(i){if(i===cur)return;const old=cur;cur=i;const r=R[i];[i-1,i,i+1].forEach(k=>k>=0&&k<N&&load(k));$$('.stage .im').forEach((im,k)=>{im.classList.remove('prev');if(k===i){im.classList.add('on')}else{if(k===old&&im.classList.contains('on'))im.classList.add('prev');im.classList.remove('on')}});
+function setRoom(i){if(i===cur)return;cur=i;const r=R[i];[i-1,i,i+1].forEach(k=>k>=0&&k<N&&load(k));$$('.stage .im').forEach((im,k)=>im.classList.toggle('on',k===i));
  $('#rn').textContent=String(i+1).padStart(2,'0');$('#rs').textContent=r.size;$('#rname').textContent=r.name;$('#rdesc').textContent=r.description;
  $$('#rail button').forEach((b,k)=>{b.classList.toggle('on',k===i);b.setAttribute('aria-current',k===i)});
  $('#spots').innerHTML=r.spots.map(s=>`<button class="spot" type="button" style="left:${s[0]}%;top:${s[1]}%"><i></i><span>${s[2]}</span></button>`).join('');
@@ -301,12 +316,30 @@ addEventListener('keydown',e=>{const rc=walk.getBoundingClientRect();if(rc.top>0
 function onScroll(){$('#pg').style.transform=`scaleX(${scrollY/Math.max(1,document.body.scrollHeight-innerHeight)})`;
  const rc=walk.getBoundingClientRect(),p=clamp(-rc.top/Math.max(1,rc.height-innerHeight),0,1);EX=p*(N-1);setRoom(Math.round(EX))}
 addEventListener('scroll',onScroll,{passive:true});setRoom(0);onScroll();
+/* ===================== THREE.JS HALL ===================== */
+(function(){const cv=$('#cv');if(!window.THREE||reduced){cv.remove();return}
+ try{const rd=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});rd.setPixelRatio(Math.min(devicePixelRatio||1,2));
+ const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(54,1,.1,100);sc.fog=new THREE.Fog(0x17151a,9,34);
+ const hemi=new THREE.HemisphereLight(0xffe6b2,0x26202a,1.4),warm=new THREE.PointLight(0xf1c866,8,18);warm.position.set(0,3.3,2);sc.add(hemi,warm);
+ const fl=new THREE.MeshStandardMaterial({color:0x211d18,roughness:.5,metalness:.2}),wl=new THREE.MeshStandardMaterial({color:0x392f27,roughness:.8});
+ const f=new THREE.Mesh(new THREE.PlaneGeometry(12,38),fl);f.rotation.x=-Math.PI/2;f.position.z=-10;sc.add(f);
+ const lw=new THREE.Mesh(new THREE.BoxGeometry(.22,5.6,38),wl);lw.position.set(-4.3,2.8,-10);const rw=lw.clone();rw.position.x=4.3;sc.add(lw,rw);
+ const st=new THREE.Mesh(new THREE.BoxGeometry(.16,.08,34),new THREE.MeshBasicMaterial({color:0xf1d98a}));st.position.set(0,4.75,-10);sc.add(st);
+ const doors=[];R.forEach((r,i)=>{const z=-i*4.25-1.2;const fr=new THREE.Mesh(new THREE.BoxGeometry(2.8,3.85,.18),new THREE.MeshStandardMaterial({color:0x85622e,roughness:.5,metalness:.3,emissive:0x241708}));fr.position.set(0,2.05,z);
+  const d=new THREE.Mesh(new THREE.BoxGeometry(2.45,3.45,.1),new THREE.MeshStandardMaterial({color:0x17151a,roughness:.3,emissive:0x5e3b12,emissiveIntensity:.5}));d.position.set(0,1.9,z-.12);
+  const l=new THREE.PointLight(0xf1d98a,2.2,5);l.position.set(0,2.1,z+.6);sc.add(fr,d,l);doors.push(d)});
+ window.__scene=m=>{const day=m==='day';hemi.intensity=day?2.6:1.2;warm.intensity=day?2:8;fl.color.setHex(day?0xcdbb94:0x211d18);wl.color.setHex(day?0xe3d5b3:0x392f27);sc.fog.color.setHex(day?0xe9dcbc:0x17151a)};window.__scene(mode);
+ const sh=cv.parentElement;function rs(){const w=sh.clientWidth,h=sh.clientHeight;if(!w||!h)return;rd.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}new ResizeObserver(rs).observe(sh);rs();
+ let run=true,z=7.8;new IntersectionObserver(e=>{run=e[0].isIntersecting;if(run)loop()}).observe(sh);document.addEventListener('visibilitychange',()=>{run=!document.hidden;if(run)loop()});
+ function loop(){if(!run)return;z+=(7.8-EX*4.25-z)*.08;cam.position.set(0,2.45+Math.sin(EX*Math.PI)*.13,z);cam.lookAt(0,2.05,z-9);
+  doors.forEach((d,i)=>{const o=clamp(1-Math.abs(EX-i)*.95,0,1);d.rotation.y=o*.92;d.position.x=Math.sin(d.rotation.y)*1.18});rd.render(sc,cam);requestAnimationFrame(loop)}loop();
+ }catch(e){cv.remove()}})();
 /* ===================== GALLERY MOSAIC ===================== */
 (function(){const m=CONFIG.media,fb=(a,b)=>`onerror="this.onerror=null;this.src='${b}'"`;
  const fig=(s,c,f)=>`<figure class="rv"><img src="${s}" alt="${c}" loading="lazy" decoding="async" ${f?fb(0,f):'onerror="this.remove()"'}><figcaption>${c}</figcaption></figure>`;
- $('#mos').innerHTML=fig(m.livingDay,'Living room · daylight','images/living-day.svg')+
+ $('#mos').innerHTML=fig(m.livingDay,'Living room · daylight','images/aurelia-living-day.jpg')+
  `<div class="cmp rv" id="cmp"><img src="${m.heroDay}" alt="Exterior in daylight" loading="lazy" ${fb(0,'images/aurelia-hero-day.svg')}><img class="nt" src="${m.heroNight}" alt="Exterior at night" loading="lazy" ${fb(0,'images/aurelia-hero-night.svg')}><div class="lb"><span>Day</span><span>Night</span></div><span class="kn" aria-hidden="true">⇄</span><input type="range" min="0" max="100" value="50" aria-label="Compare day and night exterior"></div>`+
- fig(m.poolDay,'Terrace and pool','images/pool-day.svg')+fig(m.kitchenDay,'Kitchen · daylight')+fig(R[2].image,'Primary bedroom')+fig(R[3].image,'Bathroom');
+ fig(m.poolDay,'Terrace and pool','images/aurelia-terrace.jpg')+fig(m.kitchenDay,'Kitchen · daylight')+fig(R[2].image,'Primary bedroom')+fig(R[3].image,'Bathroom');
  const c=$('#cmp');c.querySelector('input').addEventListener('input',e=>c.style.setProperty('--p',e.target.value+'%'))})();
 /* ===================== ESTIMATE ===================== */
 function est(){const d=+$('#dp').value,p=P.priceNumber*(1-d/100),r=.12/12,n=240,pay=p*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);$('#dpo').textContent=d+'%';$('#mo').textContent='KES '+Math.round(pay).toLocaleString('en-KE')}$('#dp').addEventListener('input',est);est();
