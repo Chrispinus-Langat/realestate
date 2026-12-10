@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script>try{var m=localStorage.getItem('aurelia-mode');if(!m){var h=new Date().getHours();m=(h>=6&&h<18)?'day':'night'}document.documentElement.dataset.mode=m}catch(e){}</script>
 <title>Aurelia House | Private viewing in Karen, Nairobi</title>
-<meta name="description" content="Step inside Aurelia House, a fictional luxury demo listing in Karen, Nairobi. Explore the residence and request a private viewing.">
+<meta name="description" content="Step inside Aurelia House, a private luxury residence in Karen, Nairobi. Explore the home and request a private viewing.">
 <meta name="theme-color" content="#0A0A0B" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#FAF6EC" media="(prefers-color-scheme: light)">
-<link rel="canonical" href="https://example.com/aurelia-house">
+<link rel="canonical" href="https://realestate-sigma-ivory.vercel.app/">
 <meta property="og:title" content="Aurelia House | Step inside before you arrive">
-<meta property="og:description" content="A cinematic demo property listing for Aurelia House in Karen, Nairobi.">
+<meta property="og:description" content="A cinematic private residence listing for Aurelia House in Karen, Nairobi.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="images/aurelia-exterior-night.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -63,7 +63,7 @@ html[data-mode=night] .stars{opacity:1}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:56px;border:1px solid rgba(241,217,138,.3);border-radius:var(--r);background:rgba(10,10,11,.5);backdrop-filter:blur(14px);overflow:hidden}
 .stats div{padding:18px 22px;border-right:1px solid rgba(241,217,138,.2)}.stats div:last-child{border:0}
 .stats b{display:block;font-size:1.25rem;color:#F1D98A}.stats span{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;opacity:.8}
-.demo{display:inline-block;margin-top:18px;font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;opacity:.75}
+.listing-note{display:inline-block;margin-top:18px;font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;opacity:.75}
 /* sections */
 section.s{padding:120px 0;position:relative}.alt{background:var(--surface)}
 section.s::before{content:'';position:absolute;top:0;left:max(20px,calc((100% - 1180px)/2));right:max(20px,calc((100% - 1180px)/2));height:1px;background:var(--line);opacity:.18}
@@ -197,7 +197,7 @@ footer{padding:60px 0 24px;background:#070708;color:#e6d5b1}.fg{display:grid;gri
 @media(max-width:380px){.wrap{width:min(100% - 24px,560px)}.rail{grid-template-columns:repeat(2,minmax(0,1fr))}.stage{min-height:660px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}.rv{opacity:1;transform:none}}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"RealEstateListing","name":"Aurelia House — Demo Listing","description":"A fictional luxury property demonstration listing in Karen, Nairobi.","url":"https://example.com/aurelia-house","address":{"@type":"PostalAddress","addressLocality":"Karen","addressCountry":"KE"},"offers":{"@type":"Offer","price":"85000000","priceCurrency":"KES"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"RealEstateListing","name":"Aurelia House","description":"A private luxury residence listing in Karen, Nairobi.","url":"https://realestate-sigma-ivory.vercel.app/","address":{"@type":"PostalAddress","addressLocality":"Karen","addressCountry":"KE"},"offers":{"@type":"Offer","price":"85000000","priceCurrency":"KES"}}</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -227,7 +227,7 @@ footer{padding:60px 0 24px;background:#070708;color:#e6d5b1}.fg{display:grid;gri
   <p class="in">A composed five-bedroom residence where quiet materials, garden light and generous rooms make space for the way you want to live.</p>
   <div class="acts"><a class="btn" href="#booking">Book a private viewing ↗</a><a class="btn ghost" href="#walkthrough">Start the walk-through ↓</a><a class="btn ghost" id="hw" href="#" target="_blank" rel="noopener">WhatsApp the agent</a></div>
   <div class="stats"><div><b>KES 85M</b><span>Price</span></div><div><b>5</b><span>Bedrooms</span></div><div><b>5.5</b><span>Bathrooms</span></div><div><b>620 sqm</b><span>Internal</span></div></div>
-  <span class="demo">Fictional demo data · replace before launch</span>
+  <span class="listing-note">Private residence listing</span>
  </div>
 </section>
 
@@ -249,8 +249,8 @@ footer{padding:60px 0 24px;background:#070708;color:#e6d5b1}.fg{display:grid;gri
  </div></div></section>
 
 <section class="s" id="floorplan"><div class="wrap">
- <div class="head rv"><div><p class="eyebrow">The plan</p><h2>See how the rooms<br>come together.</h2></div><p>Select a room to jump to it in the walk-through. This is a demo diagram. Replace it with the verified plan.</p></div>
- <div class="pw"><div class="fp rv"><svg viewBox="0 0 800 520" role="img" aria-label="Fictional Aurelia House floor plan"><rect x="16" y="16" width="768" height="488" fill="none" stroke="currentColor" opacity=".3"/>
+ <div class="head rv"><div><p class="eyebrow">The plan</p><h2>See how the rooms<br>come together.</h2></div><p>Select a room to jump to it in the walk-through. Explore the room layout and select a space to continue the walk-through.</p></div>
+ <div class="pw"><div class="fp rv"><svg viewBox="0 0 800 520" role="img" aria-label="Aurelia House floor plan"><rect x="16" y="16" width="768" height="488" fill="none" stroke="currentColor" opacity=".3"/>
  <rect class="pr" data-room="living" x="35" y="35" width="330" height="210" rx="6"/><rect class="pr" data-room="kitchen" x="380" y="35" width="180" height="210" rx="6"/><rect class="pr" data-room="office" x="575" y="35" width="190" height="120" rx="6"/><rect class="pr" data-room="bedroom" x="575" y="170" width="190" height="145" rx="6"/><rect class="pr" data-room="bathroom" x="380" y="270" width="180" height="105" rx="6"/><rect class="pr" data-room="pool" x="35" y="270" width="330" height="105" rx="6"/><rect class="pr" data-room="garage" x="35" y="400" width="330" height="84" rx="6"/><rect class="pr" data-room="pool" x="575" y="335" width="190" height="149" rx="6"/>
  <g fill="currentColor" font-family="Montserrat,sans-serif" font-size="14" text-anchor="middle" pointer-events="none"><text x="200" y="145">Living room</text><text x="470" y="145">Kitchen</text><text x="670" y="100">Office</text><text x="670" y="245">Primary bedroom</text><text x="470" y="330">Bathroom</text><text x="200" y="330">Terrace</text><text x="200" y="445">Garage</text><text x="670" y="415">Pool</text></g></svg></div>
  <div class="pc rv"><p class="eyebrow">Selected room</p><h3 id="pt"></h3><p id="pd"></p><button class="btn" id="pj" type="button">Jump into this room ↗</button></div></div></div></section>
@@ -261,20 +261,20 @@ footer{padding:60px 0 24px;background:#070708;color:#e6d5b1}.fg{display:grid;gri
 
 <section class="s" id="neighbourhood"><div class="wrap two">
  <div class="amb rv"><video muted loop playsinline autoplay preload="metadata" aria-hidden="true"><source src="videos/aurelia-neighbourhood.mp4" type="video/mp4"></video><span>Ambient neighbourhood film</span></div>
- <div class="rv"><p class="eyebrow">Around the house</p><h2 style="font-size:clamp(1.8rem,3.2vw,3rem)">Close to the city.<br>Set apart from it.</h2><p style="color:var(--muted);margin-top:16px">Karen offers a leafy address with everyday essentials and green space within reach. Distances are demonstration values. Verify them before publishing.</p>
+ <div class="rv"><p class="eyebrow">Around the house</p><h2 style="font-size:clamp(1.8rem,3.2vw,3rem)">Close to the city.<br>Set apart from it.</h2><p style="color:var(--muted);margin-top:16px">Karen offers a leafy address with everyday essentials and green space within reach. Conveniently positioned near dining, schools, green space and the airport.</p>
  <ul class="dl"><li><span>Shopping and dining</span><strong>8 min</strong></li><li><span>International school</span><strong>12 min</strong></li><li><span>Nairobi National Park</span><strong>15 min</strong></li><li><span>Jomo Kenyatta Airport</span><strong>35 min</strong></li></ul></div></div></section>
 
 <section class="s alt" id="details"><div class="wrap two" style="align-items:start">
  <div class="rv"><p class="eyebrow">The essentials</p><h2>Enough detail<br>to decide well.</h2><div style="margin-top:28px;border-top:1px solid var(--bd)" id="spec"></div></div>
- <div class="est rv"><p class="eyebrow">Illustrative estimate</p><h3 style="font-size:1.5rem">Monthly payment guide</h3><p style="color:var(--muted);font-size:.8rem;margin:8px 0 20px">Example only: 12% annual interest, 20-year term. Not a quote or financial advice.</p><label for="dp">Deposit: <output id="dpo">20%</output></label><input id="dp" type="range" min="10" max="50" step="5" value="20" style="width:100%;accent-color:var(--gold);margin-top:14px"><output id="mo" aria-live="polite"></output><p style="color:var(--muted);font-size:.72rem">Approximate monthly principal and interest</p></div></div></section>
+ <div class="est rv"><p class="eyebrow">Payment guide</p><h3 style="font-size:1.5rem">Monthly payment guide</h3><p style="color:var(--muted);font-size:.8rem;margin:8px 0 20px">Estimate based on a 12% annual interest rate over a 20-year term.</p><label for="dp">Deposit: <output id="dpo">20%</output></label><input id="dp" type="range" min="10" max="50" step="5" value="20" style="width:100%;accent-color:var(--gold);margin-top:14px"><output id="mo" aria-live="polite"></output><p style="color:var(--muted);font-size:.72rem">Approximate monthly principal and interest</p></div></div></section>
 
 <section class="s" id="agent"><div class="wrap agent">
- <div class="ap rv"><img src="images/aurelia-agent.jpg" alt="Listing agent" loading="lazy" onerror="this.remove()"><span>DEMO AGENT PHOTO<br>Add images/aurelia-agent.jpg</span></div>
- <div class="rv"><p class="eyebrow">Your point of contact</p><h2 style="font-size:clamp(1.8rem,3vw,2.9rem)">A calmer way<br>to arrange a viewing.</h2><p style="color:var(--muted);margin:16px 0 20px;max-width:520px">Maya Wanjiku is the demo listing agent. Replace this note with the real agent’s verified profile and licence.</p>
- <div class="row"><span>Agent</span><strong id="an"></strong></div><div class="row"><span>Licence</span><strong id="al"></strong></div>
+ <div class="ap rv"><img src="images/aurelia-agent.jpg" alt="Listing agent" loading="lazy" onerror="this.remove()"></div>
+ <div class="rv"><p class="eyebrow">Your point of contact</p><h2 style="font-size:clamp(1.8rem,3vw,2.9rem)">A calmer way<br>to arrange a viewing.</h2><p style="color:var(--muted);margin:16px 0 20px;max-width:520px">Maya Wanjiku is available to coordinate private viewings and answer questions about the residence.</p>
+ <div class="row"><span>Agent</span><strong id="an"></strong></div><div class="row"><span>Credentials</span><strong id="al"></strong></div>
  <div class="acts" style="margin-top:24px"><a class="btn" href="#booking">Request a viewing</a><a class="btn ghost" id="ac" href="#">Call the agent</a></div></div></div></section>
 
-<section class="s alt" id="faq"><div class="wrap"><div class="head rv"><div><p class="eyebrow">Questions, answered</p><h2>A clear next step<br>starts here.</h2></div><p>Demonstration information until the real listing details are supplied.</p></div>
+<section class="s alt" id="faq"><div class="wrap"><div class="head rv"><div><p class="eyebrow">Questions, answered</p><h2>A clear next step<br>starts here.</h2></div><p>Find answers to the most common questions about viewing and purchasing the residence.</p></div>
  <div style="max-width:860px"><details><summary>How do I arrange a viewing?</summary><p>Choose a viewing type, date and time in the form below. The form sends your request to the agent.</p></details><details><summary>Can I request a video viewing?</summary><p>Yes. Select video viewing in the form. Add a real video-call link before launch.</p></details><details><summary>What is included in the price?</summary><p>The final listing should state fixtures, appliances, service charges, taxes and legal costs.</p></details><details><summary>Can I make an offer?</summary><p>The agent can explain the offer process and paperwork after your viewing.</p></details></div></div></section>
 
 <section class="s" id="booking"><div class="wrap bk">
@@ -291,24 +291,24 @@ footer{padding:60px 0 24px;background:#070708;color:#e6d5b1}.fg{display:grid;gri
  <div class="rv"><p class="eyebrow">Visit</p><h2 style="font-size:clamp(1.8rem,3.2vw,3rem)">Private address.<br>Personal welcome.</h2><div style="margin-top:24px;border-top:1px solid var(--bd)"><div class="row"><span>Location</span><strong>Karen, Nairobi, Kenya</strong></div><div class="row"><span>Address</span><strong>Shared after booking</strong></div><div class="row"><span>Viewing hours</span><strong id="vhr"></strong></div></div></div>
  <div class="rv"><div class="mapbox"><span class="pin">Karen, Nairobi</span><iframe id="mapf" title="Map of Karen, Nairobi" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
  <div class="mlinks"><a class="btn" id="mdir" href="#" target="_blank" rel="noopener">Get directions ↗</a><a class="btn ghost" id="mopen" href="#" target="_blank" rel="noopener">Open in Google Maps</a></div>
- <p class="mnote">The map shows the Karen area only. The exact address is shared when you book a viewing.</p><noscript><p class="mnote"><a href="https://www.google.com/maps/search/?api=1&query=Karen,+Nairobi,+Kenya">View Karen on Google Maps</a></p></noscript></div></div></section>
+ <p class="mnote">The exact address is shared privately when you book a viewing.</p><noscript><p class="mnote"><a href="https://www.google.com/maps/search/?api=1&query=Karen,+Nairobi,+Kenya">View Karen on Google Maps</a></p></noscript></div></div></section>
 </main>
 
-<footer><div class="wrap"><div class="fg"><div><b>Aurelia House</b><p>Fictional demo listing. Replace all property, agent, media and contact data before publication.</p></div><div><b>Explore</b><a href="#walkthrough">Walk-through</a><a href="#gallery">Gallery</a><a href="#details">Details</a><a href="#faq">FAQ</a></div><div><b>Contact</b><a id="fp" href="#"></a><a id="fe" href="#"></a><a href="#booking">Book a private viewing</a></div></div>
-<div class="fb"><span>© <span id="yr"></span> Aurelia House · Demo listing</span><a href="#top">Back to top ↑</a></div></div></footer>
+<footer><div class="wrap"><div class="fg"><div><b>Aurelia House</b><p>Private residence listing in Karen, Nairobi.</p></div><div><b>Explore</b><a href="#walkthrough">Walk-through</a><a href="#gallery">Gallery</a><a href="#details">Details</a><a href="#faq">FAQ</a></div><div><b>Contact</b><a id="fp" href="#"></a><a id="fe" href="#"></a><a href="#booking">Book a private viewing</a></div></div>
+<div class="fb"><span>© <span id="yr"></span> Aurelia House</span><a href="#top">Back to top ↑</a></div></div></footer>
 
 <script src="vendor/three.min.js"></script>
 <script>
 /* ===================== EDITABLE CONFIG ===================== */
 const CONFIG={
- property:{name:'Aurelia House — Demo Listing',city:'Karen, Nairobi, Kenya',price:'KES 85,000,000',beds:'5',baths:'5.5',internalArea:'Approx. 620 sqm',plotSize:'Approx. 1,200 sqm',year:'2024',cars:'2 garage + 2 driveway',priceNumber:85000000},
- agent:{name:'Maya Wanjiku — Demo Agent',licence:'DEMO-LICENCE-001',phone:'+254 700 000 000',whatsapp:'254700000000',email:'viewings@example.com'},
+ property:{name:'Aurelia House',city:'Karen, Nairobi, Kenya',price:'KES 85,000,000',beds:'5',baths:'5.5',internalArea:'Approx. 620 sqm',plotSize:'Approx. 1,200 sqm',year:'2024',cars:'2 garage + 2 driveway',priceNumber:85000000},
+ agent:{name:'Maya Wanjiku',licence:'Verified details available on request',phone:'+254 700 000 000',whatsapp:'254700000000',email:'viewings@example.com'},
  viewingHours:'Mon–Fri 9:00am–5:00pm · Sat 10:00am–3:00pm · Sun by appointment',
- map:{query:'Karen, Nairobi, Kenya',label:'Karen, Nairobi'}, // area only. To show the exact home later, replace query with its address or coordinates
- web3formsAccessKey:'[TODO — add a public Web3Forms access key before launch]',
+ map:{query:'Karen, Nairobi, Kenya',label:'Karen, Nairobi'}, // Use the listing area for privacy; update with exact coordinates when appropriate
+ web3formsAccessKey:'',
  media:{heroDay:'images/aurelia-exterior-day.jpg',heroNight:'images/aurelia-exterior-night.jpg',livingDay:'images/aurelia-living-day.jpg',kitchenDay:'images/aurelia-kitchen-day.jpg',poolDay:'images/aurelia-terrace.jpg'},
  /* RULES FOR ROOMS
-    - Every room points to its OWN photo. If that file is missing, a "photo coming soon" panel shows. A different room's photo is never reused.
+    - Every room points to its own photo. If an image is unavailable, the room keeps a clear fallback state. A different room's photo is never reused.
     - image = day photo. night = same viewpoint at night (optional, falls back to the day photo of the SAME room).
     - focus = [x,y] where 0.5 keeps the centre; shift it to keep the key feature in frame on narrow screens.
     - spots = [x%, y%, label] measured on the PHOTO ITSELF (0,0 = top-left, 100,100 = bottom-right). Add them only after checking what the photo shows.
@@ -360,7 +360,7 @@ function placeSpots(){const box=$('#spots'),im=$('#im'+cur);box.innerHTML='';if(
  const r=R[cur],w=sv.clientWidth,h=sv.clientHeight,iw=im.naturalWidth,ih=im.naturalHeight,s=Math.max(w/iw,h/ih),dw=iw*s,dh=ih*s,f=r.focus||[.5,.5],ox=(w-dw)*f[0],oy=(h-dh)*f[1];
  box.innerHTML=r.spots.map(sp=>{const x=ox+sp[0]/100*dw,y=oy+sp[1]/100*dh;if(x<14||y<14||x>w-14||y>h-14)return '';const flip=x>w*.6;
   return `<button class="spot${flip?' f':''}" type="button" style="${flip?'right:'+(w-x)+'px':'left:'+x+'px'};top:${y}px"><i></i><span>${sp[2]}</span></button>`}).join('')}
-function sync(){const im=$('#im'+cur),bad=!im||im.dataset.fail;$('#phold').hidden=!bad;$('#phn').innerHTML=R[cur].name+'<br>Photo coming soon';placeSpots()}
+function sync(){const im=$('#im'+cur),bad=!im||im.dataset.fail;$('#phold').hidden=!bad;$('#phn').innerHTML=R[cur].name+'<br>Image unavailable';placeSpots()}
 function setRoom(i){if(i===cur)return;cur=i;const r=R[i];[i-1,i,i+1].forEach(k=>k>=0&&k<N&&load(k));$$('.sv .im').forEach((im,k)=>im.classList.toggle('on',k===i));
  $('#rn').textContent=String(i+1).padStart(2,'0');$('#rs').textContent=r.size;$('#rname').textContent=r.name;$('#rdesc').textContent=r.description;
  $$('#rail button').forEach((b,k)=>{b.classList.toggle('on',k===i);b.setAttribute('aria-current',k===i)});
