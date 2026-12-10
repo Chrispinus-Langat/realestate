@@ -1,10 +1,23 @@
 # Aurelia House
 
-Cinematic luxury-property showcase for Aurelia House in Karen, Nairobi. The single-page experience preserves the supplied interactions: day/night mode, scroll walk-through, room hotspots, floor-plan navigation, gallery comparison, payment estimator, FAQ, and multi-step viewing request flow.
+"
+    "Cinematic luxury-property showcase for Aurelia House in Karen, Nairobi. The single-page experience preserves the day/night mode, scroll walk-through, room hotspots, floor-plan navigation, gallery comparison, neighbourhood film, payment estimator, FAQ, and multi-step viewing request flow.
 
-The generated architectural media is served from Manus public storage and referenced directly in `index.html`. Replace fictional listing and agent data in the `CONFIG` object before launch.
+"
+    "## Project layout
 
-## Local media layout
+"
+    "- `index.html` is the canonical page source.
+"
+    "- `images/` contains self-contained JPG stills extracted from the supplied architectural film for reliable hero, gallery, and walkthrough rendering.
+"
+    "- `videos/aurelia-hero-day.mp4` is the hero film.
+"
+    "- `videos/aurelia-neighbourhood.mp4` is the dedicated neighbourhood film used in the Around the house section.
+"
+    "- `vendor/three.min.js` keeps the walkthrough runtime local and avoids CDN or tracking-prevention failures.
+"
+    "- `build_site.py` normalizes derived project files and validates that the local media and mobile redesign remain present.
 
-Place `index.html` inside the `aurelia-house` root. Keep media in sibling folders: `aurelia-house/images/` for JPG/WEBP/SVG images and `aurelia-house/videos/` for MP4 files. The HTML uses relative paths such as `images/aurelia-exterior-day.jpg` and `videos/aurelia-hero-day.mp4`.
-The generated hero video is included at `videos/aurelia-hero-day.mp4`; add any optional night or neighbourhood clips beside it using the filenames already referenced by `index.html`.
+"
+    "Replace the fictional listing, agent, contact, distance, map, and form credentials in the `CONFIG` object before launch.

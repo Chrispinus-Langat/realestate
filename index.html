@@ -2,7 +2,8 @@
 <html lang="en" data-mode="night">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>try{var m=localStorage.getItem('aurelia-mode');if(!m){var h=new Date().getHours();m=(h>=6&&h<18)?'day':'night'}document.documentElement.dataset.mode=m}catch(e){}</script>
 <title>Aurelia House | Private viewing in Karen, Nairobi</title>
 <meta name="description" content="Step inside Aurelia House, a fictional luxury demo listing in Karen, Nairobi. Explore the residence and request a private viewing.">
 <meta name="theme-color" content="#0A0A0B" media="(prefers-color-scheme: dark)">
@@ -15,48 +16,48 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0A0A0B;--surface:#141416;--surface2:#1b1b1f;--text:#F4E4C1;--muted:#B9AD8F;--gold:#C9A24B;--gt:#F1D98A;--bd:rgba(201,162,75,.28);--glass:rgba(12,12,13,.55);--line:linear-gradient(90deg,#F1D98A,#C9A24B,#8F6A1E);--r:16px}
+:root{--bg:#0A0A0B;--surface:#141416;--surface2:#1b1b1f;--text:#F4E4C1;--muted:#B9AD8F;--gold:#C9A24B;--gt:#F1D98A;--bd:rgba(201,162,75,.28);--glass:rgba(12,12,13,.55);--line:linear-gradient(90deg,#F1D98A,#C9A24B,#8F6A1E);--r:16px;--display:'Montserrat',system-ui,sans-serif;--shadow:0 24px 80px rgba(0,0,0,.22)}
 html[data-mode=day]{--bg:#FAF6EC;--surface:#EFE0BF;--surface2:#f7edda;--text:#1A1710;--muted:#4A4333;--gold:#A97C1F;--gt:#7A5A12;--bd:rgba(122,90,18,.3);--glass:rgba(250,246,236,.62)}
 *{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--text);font-family:'DM Sans',system-ui,sans-serif;font-size:16.5px;line-height:1.65;transition:background 1s,color 1s;overflow-x:hidden}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{background:var(--bg);color:var(--text);font-family:'Montserrat',system-ui,sans-serif;font-size:16px;line-height:1.7;letter-spacing:0;transition:background 1s,color 1s;overflow-x:hidden}
 ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
 a{color:inherit;text-decoration:none}button,input,select,textarea{font-family:inherit;font-size:1rem;color:inherit}button{cursor:pointer}
 :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+img{max-width:100%}
 .wrap{width:min(1180px,100% - 40px);margin-inline:auto}
 .skip{position:absolute;left:-999px;top:8px;background:var(--gold);color:#090909;padding:10px 14px;z-index:100}.skip:focus{left:8px}
 .ico{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-.eyebrow{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:var(--gt);margin-bottom:14px}
-h1,h2,h3{line-height:1.05;letter-spacing:-.04em}h2{font-size:clamp(2.2rem,4.6vw,4.4rem)}
+.eyebrow{font-size:.64rem;letter-spacing:.24em;text-transform:uppercase;font-weight:700;color:var(--gt);margin-bottom:14px}
+h1,h2,h3{line-height:1.1;letter-spacing:-.03em;font-family:var(--display);font-weight:600}h2{font-size:clamp(1.9rem,4vw,3.7rem);max-width:760px}
 .gold{background:var(--line);-webkit-background-clip:text;background-clip:text;color:transparent}
 #pg{position:fixed;top:0;left:0;right:0;height:2px;background:var(--line);transform:scaleX(0);transform-origin:0 50%;z-index:60}
 #glow{position:fixed;left:0;top:0;width:420px;height:420px;margin:-210px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--gold) 20%,transparent),transparent 65%);pointer-events:none;z-index:2;opacity:0}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:12px 24px;border:1px solid var(--gold);background:var(--gold);color:#090909;font-weight:700;font-size:.8rem;letter-spacing:.06em;border-radius:99px;transition:transform .3s,box-shadow .3s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:12px 24px;border:1px solid var(--gold);background:var(--gold);color:#090909;font-weight:700;font-size:.8rem;letter-spacing:.06em;border-radius:99px;box-shadow:0 12px 28px rgba(0,0,0,.12);transition:transform .3s,box-shadow .3s}
 .btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px -8px var(--gold)}
 .btn.ghost{background:var(--glass);color:var(--text);backdrop-filter:blur(10px)}
 header{position:fixed;top:12px;left:0;right:0;z-index:50}
-.nav{display:flex;align-items:center;gap:20px;min-height:62px;padding:0 12px 0 22px;border:1px solid var(--bd);border-radius:99px;background:var(--glass);backdrop-filter:blur(18px)}
-.logo{font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.82rem;white-space:nowrap}
+.nav{display:flex;align-items:center;gap:20px;min-height:62px;padding:0 12px 0 22px;border:1px solid var(--bd);border-radius:99px;background:var(--glass);backdrop-filter:blur(18px);box-shadow:0 10px 40px rgba(0,0,0,.16)}
+.logo{font-weight:700;letter-spacing:.2em;text-transform:uppercase;font-size:.7rem;white-space:nowrap}
 .nav ul{display:flex;gap:22px;list-style:none;padding:0;margin:0 auto;font-size:.76rem;color:var(--muted)}.nav ul a:hover{color:var(--gt)}
-.tg,.mn{width:42px;height:42px;border-radius:50%;border:1px solid var(--bd);background:transparent;display:grid;place-items:center}.mn{display:none}
-.mm{display:none}
+.tg,.mn{width:42px;height:42px;border-radius:50%;border:1px solid var(--bd);background:transparent;display:grid;place-items:center}.mn{display:none}.mm{display:none}
 /* hero */
 .hero{min-height:100svh;position:relative;display:flex;align-items:flex-end;overflow:hidden;color:#fff6e0}
 .hb{position:absolute;inset:0;background:#191717}
-.hb img,.hb video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.4s;animation:kb 22s ease-in-out infinite alternate}
+.hb img,.hb video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.4s;animation:kb 24s ease-in-out infinite alternate}
 html[data-mode=night] .hb .n,html[data-mode=day] .hb .d{opacity:1}
-@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.12)}}
-.hb::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.75),rgba(0,0,0,.1) 70%),linear-gradient(0deg,rgba(0,0,0,.85),transparent 60%);transition:background 1.2s}
-html[data-mode=day] .hb::after{background:linear-gradient(90deg,rgba(26,23,16,.62),rgba(26,23,16,.05) 70%),linear-gradient(0deg,rgba(26,23,16,.7),transparent 55%)}
-.stars,.sun{position:absolute;inset:0;pointer-events:none;transition:opacity 1.4s}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.06)}}
+.hb::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.7),rgba(0,0,0,.08) 70%),linear-gradient(0deg,rgba(0,0,0,.8),transparent 60%);transition:background 1.2s}
+html[data-mode=day] .hb::after{background:linear-gradient(90deg,rgba(26,23,16,.58),rgba(26,23,16,.04) 70%),linear-gradient(0deg,rgba(26,23,16,.66),transparent 55%)}
+.stars,.sun{position:absolute;inset:0;pointer-events:none;transition:opacity 1.4s;z-index:1}
 .stars{opacity:0;background:radial-gradient(1.5px 1.5px at 12% 14%,#fff,transparent),radial-gradient(1px 1px at 28% 8%,#fff,transparent),radial-gradient(1.5px 1.5px at 47% 18%,#fff,transparent),radial-gradient(1px 1px at 63% 7%,#fff,transparent),radial-gradient(1.5px 1.5px at 81% 15%,#fff,transparent),radial-gradient(1px 1px at 92% 6%,#fff,transparent);animation:tw 4s ease-in-out infinite alternate}
 @keyframes tw{to{opacity:.35}}
 html[data-mode=night] .stars{opacity:1}
-.sun{opacity:0;background:radial-gradient(ellipse 60% 50% at 82% -5%,rgba(255,220,140,.55),transparent 70%)}html[data-mode=day] .sun{opacity:1}
+.sun{opacity:0;background:radial-gradient(ellipse 60% 50% at 82% -5%,rgba(255,220,140,.5),transparent 70%)}html[data-mode=day] .sun{opacity:1}
 .hc{position:relative;z-index:2;padding:150px 0 40px}
-.hero h1{font-size:clamp(3.2rem,8vw,8rem);max-width:900px;margin-bottom:22px}
+.hero h1{font-size:clamp(2.7rem,6.6vw,6.6rem);font-weight:600;letter-spacing:-.05em;line-height:1.04;max-width:900px;margin-bottom:22px;text-wrap:balance}.hero h1 .gold{font-style:italic}
 .hero p.in{max-width:560px;margin-bottom:28px}
 .acts{display:flex;gap:12px;flex-wrap:wrap}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:56px;border:1px solid rgba(241,217,138,.3);border-radius:var(--r);background:rgba(10,10,11,.5);backdrop-filter:blur(14px);overflow:hidden}
@@ -64,97 +65,137 @@ html[data-mode=night] .stars{opacity:1}
 .stats b{display:block;font-size:1.25rem;color:#F1D98A}.stats span{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;opacity:.8}
 .demo{display:inline-block;margin-top:18px;font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;opacity:.75}
 /* sections */
-section.s{padding:120px 0}.alt{background:var(--surface)}
-.head{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:48px}.head>p{max-width:380px;color:var(--muted)}
+section.s{padding:120px 0;position:relative}.alt{background:var(--surface)}
+section.s::before{content:'';position:absolute;top:0;left:max(20px,calc((100% - 1180px)/2));right:max(20px,calc((100% - 1180px)/2));height:1px;background:var(--line);opacity:.18}
+.head{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:48px}.head>p{max-width:380px;color:var(--muted);font-size:.9rem;line-height:1.8}
 .rv{opacity:0;transform:translateY(24px);transition:opacity .9s,transform .9s}.rv.on{opacity:1;transform:none}
-/* walkthrough */
+/* walk-through */
 .walk{height:calc((var(--n) + 1) * 68vh);position:relative}
 .stage{position:sticky;top:0;height:min(92svh,900px);overflow:hidden;background:#0b0b0c;color:#fff6e0}
-.stage .im{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.1s;filter:saturate(.92) contrast(1.02) brightness(1.04)}
-.stage .im.on{opacity:1;animation:kb2 14s ease-out forwards}
-@keyframes kb2{from{transform:scale(1.1)}to{transform:scale(1)}}
-#cv{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:screen;opacity:.14;pointer-events:none}
-.stage::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.36),transparent 28%);pointer-events:none}
-.hud{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;justify-content:flex-end;padding:0 0 30px}
+.sv{position:absolute;inset:0;overflow:hidden}
+.sv .im{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.1s}
+.sv .im.on{opacity:1;animation:kb2 12s ease-out forwards}
+@keyframes kb2{from{transform:scale(1.05)}to{transform:scale(1)}}
+#phold{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:30px;background:linear-gradient(135deg,#2a2218,#4b3a22 60%,#1b1812);color:#f3e3bd;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;line-height:2}
+#phold[hidden]{display:none}
+#cv{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:screen;opacity:.1;pointer-events:none}
+.stage::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.4),transparent 30%);pointer-events:none}
+.hud{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;justify-content:flex-end;padding:0 0 30px;pointer-events:none}
 .hud .wrap{display:flex;justify-content:space-between;align-items:flex-end;gap:24px}
-.rc{max-width:360px;padding:18px 20px;border:1px solid rgba(241,217,138,.24);border-radius:14px;background:rgba(10,10,11,.3);backdrop-filter:blur(8px)}
-.rc h3{font-size:clamp(1.5rem,2.8vw,2.4rem);margin:4px 0 6px}.rc p{font-size:.8rem;opacity:.86}
+.rc{pointer-events:auto;max-width:380px;padding:18px 20px;border:1px solid rgba(241,217,138,.24);border-radius:14px;background:rgba(10,10,11,.38);backdrop-filter:blur(8px);box-shadow:0 18px 60px rgba(0,0,0,.25)}
+.rc h3{font-size:clamp(1.5rem,2.8vw,2.4rem);margin:4px 0 6px}.rc p{font-size:.82rem;opacity:.9}
 .top{position:absolute;top:100px;left:0;right:0;z-index:3}
 .top .wrap{display:flex;justify-content:space-between;align-items:center}
-.top b{font-size:clamp(3rem,7vw,6rem);line-height:1;letter-spacing:-.06em;color:#F1D98A}.top span{opacity:.7}
+.top b{font-size:clamp(2.8rem,6vw,5rem);line-height:1;letter-spacing:-.06em;color:#F1D98A;font-family:var(--display)}.top span{opacity:.7}
 .rail{display:flex;flex-direction:column;gap:6px;list-style:none;padding:0}
-.rail button{display:flex;align-items:center;gap:10px;justify-content:flex-end;background:none;border:0;color:#fff6e0;opacity:.6;font-size:.7rem;letter-spacing:.06em;padding:4px 0;transition:opacity .3s}
-.rail button::after{content:"";width:22px;height:2px;background:currentColor;transition:width .3s,background .3s}
+.rail button{display:flex;align-items:center;gap:10px;justify-content:flex-end;background:none;border:0;color:#fff6e0;opacity:.7;font-size:.7rem;letter-spacing:.06em;padding:4px 0;transition:opacity .3s;text-shadow:0 1px 6px rgba(0,0,0,.7)}
+.rail button::after{content:"";width:22px;height:2px;background:currentColor;transition:width .3s}
 .rail button.on{opacity:1;color:#F1D98A}.rail button.on::after{width:44px}
-.spot{position:absolute;display:flex;align-items:center;gap:8px;background:none;border:0;color:#fff;z-index:3;transform:translate(-9px,-9px)}
-.spot i{position:relative;width:18px;height:18px;border-radius:50%;background:#F1D98A;box-shadow:0 0 0 4px rgba(241,217,138,.3)}
+#spots{position:absolute;inset:0;z-index:4;pointer-events:none}
+.spot{position:absolute;display:flex;align-items:center;gap:8px;background:none;border:0;color:#fff;transform:translate(-9px,-9px);pointer-events:auto}
+.spot.f{flex-direction:row-reverse;transform:translate(9px,-9px)}
+.spot i{position:relative;flex:none;width:18px;height:18px;border-radius:50%;background:#F1D98A;box-shadow:0 0 0 4px rgba(241,217,138,.3)}
 .spot i::after{content:"";position:absolute;inset:0;border-radius:50%;border:1px solid #F1D98A;animation:pl 2s ease-out infinite}
 @keyframes pl{to{transform:scale(2.6);opacity:0}}
-.spot span{font-size:.7rem;padding:5px 12px;border-radius:99px;background:rgba(10,10,11,.7);backdrop-filter:blur(8px);border:1px solid rgba(241,217,138,.3);opacity:0;transform:translateX(-6px);transition:opacity .3s,transform .3s;white-space:nowrap}
-.spot:hover span,.spot:focus span{opacity:1;transform:none}
-@media(min-width:900px){.spot span{opacity:1;transform:none}}
-/* bento */
+.spot span{font-size:.7rem;padding:5px 12px;border-radius:99px;background:rgba(10,10,11,.72);backdrop-filter:blur(8px);border:1px solid rgba(241,217,138,.3);white-space:nowrap}
+/* bento, plan */
 .bento{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.bc{padding:28px;border:1px solid var(--bd);border-radius:var(--r);background:var(--bg);min-height:230px;display:flex;flex-direction:column;gap:10px;transition:transform .4s,border-color .4s}
+.bc{padding:28px;border:1px solid var(--bd);border-radius:var(--r);background:var(--bg);min-height:230px;display:flex;flex-direction:column;gap:10px;box-shadow:var(--shadow);transition:transform .4s,border-color .4s}
 .bc:hover{transform:translateY(-6px);border-color:var(--gold)}.bc .ico{color:var(--gt);width:34px;height:34px;margin-bottom:auto}.bc p{color:var(--muted);font-size:.85rem}
-/* plan */
 .pw{display:grid;grid-template-columns:1.25fr .75fr;gap:36px;align-items:center}
-.fp{padding:22px;border:1px solid var(--bd);border-radius:var(--r);background:var(--surface)}.fp svg{width:100%;display:block}
+.fp{padding:22px;border:1px solid var(--bd);border-radius:var(--r);background:var(--surface);box-shadow:var(--shadow)}.fp svg{width:100%;height:auto;display:block}
 .pr{fill:color-mix(in srgb,var(--gold) 12%,transparent);stroke:var(--gold);cursor:pointer;transition:fill .3s}.pr:hover,.pr.on{fill:color-mix(in srgb,var(--gold) 45%,transparent)}
 .pc{padding-top:20px;border-top:1px solid var(--bd)}.pc h3{font-size:1.9rem;margin-bottom:8px}.pc p{color:var(--muted);margin-bottom:18px}
-/* mosaic */
-.mos{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:210px;gap:14px}
-.mos figure{position:relative;overflow:hidden;border-radius:var(--r);border:1px solid var(--bd);background:linear-gradient(110deg,var(--surface) 30%,var(--surface2) 50%,var(--surface) 70%) 0 0/200% 100%;animation:sh 2s linear infinite}
+/* gallery: aspect-ratio tiles so photos are never over-cropped */
+.mos{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.mos figure{position:relative;overflow:hidden;border-radius:var(--r);border:1px solid var(--bd);aspect-ratio:4/3;box-shadow:0 18px 50px rgba(0,0,0,.12);background:linear-gradient(110deg,var(--surface) 30%,var(--surface2) 50%,var(--surface) 70%) 0 0/200% 100%;animation:sh 2s linear infinite}
 @keyframes sh{to{background-position:-200% 0}}
-.mos img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s}.mos figure:hover img{transform:scale(1.07)}
+.mos figure.big{grid-column:span 2}.mos figure img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s}.mos figure:hover img{transform:scale(1.05)}
 .mos figcaption{position:absolute;left:14px;bottom:12px;color:#fff;font-size:.72rem;padding:4px 12px;border-radius:99px;background:rgba(10,10,11,.6);backdrop-filter:blur(8px)}
-.mos figure:nth-child(1){grid-column:span 2;grid-row:span 2}.mos figure:nth-child(4){grid-row:span 2}
-.cmp{grid-column:span 2;grid-row:span 2;position:relative;overflow:hidden;border-radius:var(--r);border:1px solid var(--bd);--p:50%}
-.cmp img{position:absolute;inset:0}.cmp .nt{clip-path:inset(0 0 0 var(--p))}
+.cmp{grid-column:span 2;position:relative;overflow:hidden;border-radius:var(--r);border:1px solid var(--bd);aspect-ratio:16/10;--p:50%;box-shadow:0 18px 50px rgba(0,0,0,.12)}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.cmp .nt{clip-path:inset(0 0 0 var(--p))}
 .cmp::after{content:"";position:absolute;top:0;bottom:0;left:var(--p);width:2px;background:#F1D98A;box-shadow:0 0 16px #F1D98A;pointer-events:none}
 .cmp .kn{position:absolute;top:50%;left:var(--p);width:44px;height:44px;margin:-22px;border-radius:50%;background:#F1D98A;color:#090909;display:grid;place-items:center;z-index:2;pointer-events:none;font-size:.7rem;font-weight:700}
 .cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;z-index:3}
 .cmp .lb{position:absolute;top:14px;left:14px;right:14px;display:flex;justify-content:space-between;color:#fff;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;z-index:2;text-shadow:0 1px 4px #000}
-/* neighbourhood etc */
+/* neighbourhood, details, agent, faq, booking, visit */
 .two{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
 .amb{position:relative;min-height:380px;border-radius:var(--r);border:1px solid var(--bd);background:linear-gradient(145deg,#2e3d2d,#8b6d40 55%,#27251d);overflow:hidden}.amb video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .amb span{position:absolute;inset:auto 0 0;padding:16px;font-size:.7rem;letter-spacing:.1em;color:#f3e3bd;background:linear-gradient(0deg,rgba(0,0,0,.5),transparent)}
 .dl{list-style:none;padding:0;margin-top:20px;border-top:1px solid var(--bd)}.dl li,.row{display:flex;justify-content:space-between;gap:20px;padding:14px 0;border-bottom:1px solid var(--bd);font-size:.88rem}.dl span,.row span:first-child{color:var(--muted)}
-.est{padding:26px;border:1px solid var(--bd);border-radius:var(--r);background:var(--bg);margin-top:30px}
+.est{padding:26px;border:1px solid var(--bd);border-radius:var(--r);background:var(--bg);box-shadow:var(--shadow)}
 #mo{display:block;font-size:2.4rem;font-weight:700;margin-top:10px}
 .agent{display:grid;grid-template-columns:.8fr 1.2fr;gap:44px;align-items:center}
-.ap{min-height:380px;border-radius:var(--r);border:1px solid var(--bd);background:linear-gradient(135deg,#503a2e,#a17b4d);display:grid;place-items:center;text-align:center;color:#f5e7c7;font-size:.72rem;overflow:hidden;position:relative}.ap img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ap{min-height:380px;border-radius:var(--r);border:1px solid var(--bd);background:linear-gradient(135deg,#503a2e,#a17b4d);display:grid;place-items:center;text-align:center;color:#f5e7c7;font-size:.72rem;overflow:hidden;position:relative;box-shadow:var(--shadow)}.ap img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 details{border-bottom:1px solid var(--bd)}details:first-child{border-top:1px solid var(--bd)}summary{padding:20px 0;font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between}summary::after{content:"+";color:var(--gt);font-size:1.4rem}details[open] summary::after{content:"−"}details p{color:var(--muted);padding:0 40px 20px 0;font-size:.9rem}
-/* form */
 .bk{display:grid;grid-template-columns:.85fr 1.15fr;gap:70px}.bk>div>p{color:var(--muted);max-width:430px}
 .bs{display:flex;gap:6px;margin:26px 0 10px}.bs i{height:3px;flex:1;background:var(--bd);transition:background .4s}.bs i.on{background:var(--gold)}
-form{padding:32px;border:1px solid var(--bd);border-radius:var(--r);background:var(--bg)}
+form{padding:32px;border:1px solid var(--bd);border-radius:var(--r);background:var(--bg);box-shadow:var(--shadow)}
 .st{display:none}.st.on{display:block}.st h3{font-size:1.4rem;margin-bottom:18px}
 .g{display:grid;grid-template-columns:1fr 1fr;gap:14px}.f{display:block;font-size:.75rem;color:var(--muted);margin-bottom:14px}.f.w{grid-column:1/-1}
 .f input,.f select,.f textarea{display:block;width:100%;margin-top:6px;padding:13px 14px;border:1px solid var(--bd);border-radius:12px;background:var(--surface);outline:none}.f input:focus,.f select:focus,.f textarea:focus{border-color:var(--gold)}
 .ch{display:grid;grid-template-columns:1fr 1fr;gap:12px}.ch input{position:absolute;opacity:0}.ch label{display:block;padding:18px;border:1px solid var(--bd);border-radius:12px;cursor:pointer}.ch input:checked+label{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 12%,transparent)}.ch div{position:relative}
 .fa{display:flex;justify-content:space-between;gap:12px;margin-top:10px}.cs{display:flex;gap:10px;font-size:.72rem;color:var(--muted);margin:6px 0 16px}.ms{color:var(--gt);font-size:.85rem;margin-top:12px}
 .vs{display:grid;grid-template-columns:1fr 1fr;gap:40px}.map{min-height:300px;border-radius:var(--r);border:1px solid var(--bd);display:grid;place-items:center;text-align:center;padding:24px;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);background:repeating-linear-gradient(45deg,var(--surface),var(--surface) 10px,var(--surface2) 10px,var(--surface2) 20px)}
+.mapbox{position:relative;border-radius:var(--r);border:1px solid var(--bd);overflow:hidden;aspect-ratio:4/3;min-height:300px;background:var(--surface);box-shadow:var(--shadow)}
+.mapbox iframe{position:absolute;inset:0;width:100%;height:100%;border:0;transition:filter 1s}
+html[data-mode=night] .mapbox iframe{filter:invert(.92) hue-rotate(180deg) saturate(.75) contrast(.92)}
+.mapbox .pin{position:absolute;left:14px;top:14px;z-index:2;padding:6px 14px;border-radius:99px;background:var(--glass);backdrop-filter:blur(10px);border:1px solid var(--bd);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;font-weight:600}
+.mlinks{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.mnote{font-size:.72rem;color:var(--muted);margin-top:12px}
 footer{padding:60px 0 24px;background:#070708;color:#e6d5b1}.fg{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px;padding-bottom:40px}.fg a,.fg p{display:block;font-size:.8rem;color:#aa9a79;margin:6px 0}.fg b{font-size:.75rem;letter-spacing:.1em;text-transform:uppercase}
 .fb{border-top:1px solid rgba(201,162,75,.2);padding-top:16px;display:flex;justify-content:space-between;font-size:.7rem;color:#897957}
-@media(max-width:900px){.nav ul,.nav .btn{display:none}.mn{display:grid;margin-left:auto}.mm.open{display:grid;margin-top:8px;padding:14px 22px;border:1px solid var(--bd);border-radius:var(--r);background:var(--glass);backdrop-filter:blur(18px)}.mm a{padding:8px 0;font-size:.85rem;color:var(--muted)}
-.stats,.bento{grid-template-columns:1fr 1fr}.stats div:nth-child(2){border-right:0}.pw,.two,.agent,.bk,.vs{grid-template-columns:1fr}.head{display:block}.head>p{margin-top:16px}
-.mos{grid-template-columns:1fr 1fr;grid-auto-rows:170px}.mos figure:nth-child(1),.cmp{grid-column:span 2}.hud .wrap{flex-direction:column;align-items:flex-start}.rail{flex-direction:row;flex-wrap:wrap}.rail button span{display:none}.rail button::after{width:18px}.rail button.on::after{width:34px}.fg{grid-template-columns:1fr 1fr}.fg>div:first-child{grid-column:1/-1}.g,.ch{grid-template-columns:1fr}.spot span{opacity:0}.top{top:90px}}
+/* ---------- tablet and phone ---------- */
+@media(max-width:900px){
+ .nav ul,.nav .btn{display:none}.mn{display:grid;margin-left:auto}
+ .mm.open{display:grid;margin-top:8px;padding:10px 22px;border:1px solid var(--bd);border-radius:var(--r);background:var(--glass);backdrop-filter:blur(18px)}.mm a{min-height:44px;display:flex;align-items:center;font-size:.85rem;color:var(--muted)}
+ .bento{grid-template-columns:1fr 1fr}.pw,.two,.agent,.bk,.vs{grid-template-columns:1fr;gap:32px}.head{display:block}.head>p{margin-top:16px}
+ .mos{grid-template-columns:1fr 1fr}.fg{grid-template-columns:1fr 1fr}.fg>div:first-child{grid-column:1/-1}.g,.ch{grid-template-columns:1fr}
+ #cv{display:none}}
+@media(max-width:800px){
+ /* HERO: the photo gets its own landscape frame, so it is never zoomed or cropped tight */
+ .hero{display:block;min-height:0;color:var(--text)}
+ .hb{position:relative;inset:auto;margin-top:0;aspect-ratio:4/3;width:100%}
+ .hb img,.hb video{animation:none;object-position:50% 45%}
+ .hb::after,html[data-mode=day] .hb::after{background:linear-gradient(180deg,rgba(0,0,0,.35),transparent 28%),linear-gradient(0deg,var(--bg),transparent 30%)}
+ .hc{padding:22px 0 30px}
+ .hero h1{font-size:clamp(2.2rem,11vw,3.7rem);line-height:1.04;margin-bottom:16px}
+ .hero p.in{font-size:.95rem;margin-bottom:20px}
+ .acts{display:grid;gap:9px}.btn{width:100%;min-height:48px}
+ .stats{grid-template-columns:1fr 1fr;margin-top:26px;background:var(--surface);border-color:var(--bd)}
+ .stats div{border-bottom:1px solid var(--bd);border-right:1px solid var(--bd);padding:13px 14px}.stats div:nth-child(2n){border-right:0}.stats div:nth-child(n+3){border-bottom:0}
+ .stats b{color:var(--gt);font-size:1.02rem}
+ /* WALK-THROUGH: photo on top at 3:2, text below, nothing laid over the picture */
+ .walk{height:calc((var(--n) + 1) * 62svh)}
+ .stage{height:100svh;min-height:620px;display:flex;flex-direction:column;padding-top:68px}
+ .stage::after{display:none}
+ .sv{position:relative;inset:auto;flex:none;width:100%;aspect-ratio:3/2}
+ .sv .im.on{animation:none}
+ .top{position:static;padding:14px 0 0}.top .wrap{display:block}.top b{font-size:2.6rem}
+ .top .wrap>div:first-child{display:flex;align-items:baseline;gap:6px}
+ .rail{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:10px;width:100%}
+ .rail li{min-width:0}.rail button{width:100%;min-height:40px;padding:6px 0;justify-content:flex-start;align-items:flex-start;gap:5px;font-size:.58rem;line-height:1.15;text-align:left;flex-direction:column-reverse}
+ .rail button span{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rail button::after,.rail button.on::after{width:100%}
+ .hud{position:static;padding:10px 0 16px;flex:1;justify-content:flex-start}.hud .wrap{flex-direction:column;align-items:stretch;gap:10px}
+ .rc{max-width:none;width:100%;background:rgba(255,255,255,.05);backdrop-filter:none;box-shadow:none}.rc h3{font-size:clamp(1.6rem,7.5vw,2.2rem)}
+ .hud .wrap>p{font-size:.58rem!important;letter-spacing:.08em!important}
+ .spot span{font-size:.6rem;padding:4px 9px;max-width:140px;overflow:hidden;text-overflow:ellipsis}.spot i{width:15px;height:15px}
+ #glow{display:none}}
+@media(max-width:600px){
+ body{font-size:15px;line-height:1.55}.wrap{width:min(100% - 32px,560px)}
+ header{top:8px}.nav{min-height:54px;padding:0 8px 0 16px;gap:8px}.logo{font-size:.62rem;letter-spacing:.14em}.tg,.mn{width:40px;height:40px;flex:0 0 40px}
+ .mm.open{position:absolute;left:0;right:0;top:60px;margin:0;box-shadow:0 18px 50px rgba(0,0,0,.24)}
+ section.s{padding:76px 0}section.s::before{left:16px;right:16px}
+ .head{margin-bottom:28px}.head h2{font-size:clamp(1.9rem,9vw,2.9rem);line-height:1.08}.head>p{font-size:.86rem;line-height:1.65}
+ .bento{grid-template-columns:1fr;gap:10px}.bc{min-height:0;padding:21px}.bc .ico{margin-bottom:10px}
+ .fp{padding:10px}.pc{padding-top:0;border-top:0}.pc h3{font-size:1.8rem}
+ .mos{grid-template-columns:1fr;gap:10px}.mos figure.big,.cmp{grid-column:auto}.cmp .lb{font-size:.58rem}.cmp .kn{width:38px;height:38px;margin:-19px}
+ .amb{min-height:260px}.row{align-items:flex-start;font-size:.82rem}.row strong{max-width:58%;text-align:right}
+ .est{padding:20px}#mo{font-size:2rem}.ap{min-height:260px}
+ details summary{min-height:56px;padding:17px 0;font-size:.88rem}details p{font-size:.82rem}
+ form{padding:18px}.f input,.f select,.f textarea{font-size:16px;min-height:48px;padding:12px}.ch label{min-height:72px;padding:15px}.fa{flex-direction:column-reverse;align-items:stretch}.fa .btn{width:100%}
+ .map{min-height:220px}.fg{grid-template-columns:1fr;gap:24px}.fb{display:block}.fb>*{display:block;margin-top:6px}}
+@media(max-width:380px){.wrap{width:min(100% - 24px,560px)}.rail{grid-template-columns:repeat(2,minmax(0,1fr))}.stage{min-height:660px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}.rv{opacity:1;transform:none}}
-
-/* Aurelia editorial finish */
-:root{--display:'Playfair Display',Georgia,serif;--shadow:0 24px 80px rgba(0,0,0,.22)}
-body{letter-spacing:-.01em}.logo,h1,h2,h3,.rc h3,.pc h3{font-family:var(--display),serif;font-weight:600}
-.logo{letter-spacing:.2em;font-family:'DM Sans',sans-serif;font-size:.7rem}
-.hero h1{font-weight:500;letter-spacing:-.065em;text-wrap:balance}.hero h1 .gold{font-style:italic}
-.eyebrow{font-size:.62rem;letter-spacing:.24em}.btn{box-shadow:0 12px 28px rgba(0,0,0,.12)}
-.nav{box-shadow:0 10px 40px rgba(0,0,0,.16)}
-section.s{position:relative}section.s::before{content:'';position:absolute;top:0;left:max(20px,calc((100% - 1180px)/2));right:max(20px,calc((100% - 1180px)/2));height:1px;background:var(--line);opacity:.18}
-.head h2{max-width:760px}.head>p{font-size:.9rem;line-height:1.8}.bc{box-shadow:var(--shadow)}
-.stage .im{filter:saturate(.78) contrast(1.08)}.rc{box-shadow:0 18px 60px rgba(0,0,0,.25)}
-.fp,.est,form,.ap,.map{box-shadow:var(--shadow)}
-.mos figure,.cmp{box-shadow:0 18px 50px rgba(0,0,0,.12)}
-@media(max-width:600px){.wrap{width:min(100% - 28px,1180px)}section.s{padding:86px 0}.hero h1{font-size:clamp(3rem,16vw,5rem)}.stats{grid-template-columns:1fr 1fr}.stats div{padding:14px}.stats b{font-size:1rem}.stats span{font-size:.6rem}.top{top:76px}.hud{padding-bottom:24px}.rc{padding:20px}.acts .btn{width:100%}.fg{grid-template-columns:1fr}.fg>div:first-child{grid-column:auto}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"RealEstateListing","name":"Aurelia House — Demo Listing","description":"A fictional luxury property demonstration listing in Karen, Nairobi.","url":"https://example.com/aurelia-house","address":{"@type":"PostalAddress","addressLocality":"Karen","addressCountry":"KE"},"offers":{"@type":"Offer","price":"85000000","priceCurrency":"KES"}}</script>
 </head>
@@ -175,9 +216,9 @@ section.s{position:relative}section.s::before{content:'';position:absolute;top:0
 <main id="main">
 <section class="hero" id="top">
  <div class="hb">
-  <img class="d" src="images/aurelia-exterior-day.jpg" alt="Aurelia House in warm daylight" onerror="this.onerror=null;this.src='images/aurelia-hero-day.svg'">
-  <img class="n" src="images/aurelia-exterior-night.jpg" alt="Aurelia House illuminated at night" onerror="this.onerror=null;this.src='images/aurelia-hero-night.svg'">
-  <video class="d n" muted loop playsinline autoplay preload="metadata" aria-hidden="true"><source src="videos/aurelia-hero-day.mp4" type="video/mp4"></video>
+  <img class="d" src="images/aurelia-exterior-day.jpg" alt="Aurelia House in warm daylight" fetchpriority="high" onerror="this.onerror=null;this.src='images/aurelia-hero-day.jpg'">
+  <img class="n" src="images/aurelia-exterior-night.jpg" alt="Aurelia House illuminated at night" onerror="this.onerror=null;this.src='images/aurelia-hero-night.jpg'">
+  <video class="d n" muted loop playsinline autoplay preload="metadata" poster="images/aurelia-exterior-day.jpg" aria-hidden="true"><source src="videos/aurelia-hero-day.mp4" type="video/mp4"></video>
   <div class="stars"></div><div class="sun"></div>
  </div>
  <div class="wrap hc">
@@ -192,9 +233,9 @@ section.s{position:relative}section.s::before{content:'';position:absolute;top:0
 
 <section class="walk" id="walkthrough" aria-label="Interactive walk-through">
  <div class="stage" id="stage">
-  <canvas id="cv" aria-hidden="true"></canvas><div id="spots"></div>
+  <div class="sv" id="sv"><canvas id="cv" aria-hidden="true"></canvas><div id="phold" hidden><span id="phn"></span></div><div id="spots"></div></div>
   <div class="top"><div class="wrap"><div><b id="rn">01</b> <span>/ <span id="rt">07</span></span></div><ol class="rail" id="rail" aria-label="Rooms"></ol></div></div>
-  <div class="hud"><div class="wrap"><div class="rc" aria-live="polite"><p class="eyebrow" id="rs"></p><h3 id="rname"></h3><p id="rdesc"></p></div><p style="font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;opacity:.7">Scroll to walk through · arrow keys also work</p></div></div>
+  <div class="hud"><div class="wrap"><div class="rc" aria-live="polite"><p class="eyebrow" id="rs"></p><h3 id="rname"></h3><p id="rdesc"></p></div><p style="font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;opacity:.7">Scroll to walk through · left and right arrow keys also work</p></div></div>
  </div>
 </section>
 
@@ -211,16 +252,16 @@ section.s{position:relative}section.s::before{content:'';position:absolute;top:0
  <div class="head rv"><div><p class="eyebrow">The plan</p><h2>See how the rooms<br>come together.</h2></div><p>Select a room to jump to it in the walk-through. This is a demo diagram. Replace it with the verified plan.</p></div>
  <div class="pw"><div class="fp rv"><svg viewBox="0 0 800 520" role="img" aria-label="Fictional Aurelia House floor plan"><rect x="16" y="16" width="768" height="488" fill="none" stroke="currentColor" opacity=".3"/>
  <rect class="pr" data-room="living" x="35" y="35" width="330" height="210" rx="6"/><rect class="pr" data-room="kitchen" x="380" y="35" width="180" height="210" rx="6"/><rect class="pr" data-room="office" x="575" y="35" width="190" height="120" rx="6"/><rect class="pr" data-room="bedroom" x="575" y="170" width="190" height="145" rx="6"/><rect class="pr" data-room="bathroom" x="380" y="270" width="180" height="105" rx="6"/><rect class="pr" data-room="pool" x="35" y="270" width="330" height="105" rx="6"/><rect class="pr" data-room="garage" x="35" y="400" width="330" height="84" rx="6"/><rect class="pr" data-room="pool" x="575" y="335" width="190" height="149" rx="6"/>
- <g fill="currentColor" font-family="Montserrat" font-size="14" text-anchor="middle" pointer-events="none"><text x="200" y="145">Living room</text><text x="470" y="145">Kitchen</text><text x="670" y="100">Office</text><text x="670" y="245">Primary bedroom</text><text x="470" y="330">Bathroom</text><text x="200" y="330">Terrace</text><text x="200" y="445">Garage</text><text x="670" y="415">Pool</text></g></svg></div>
+ <g fill="currentColor" font-family="Montserrat,sans-serif" font-size="14" text-anchor="middle" pointer-events="none"><text x="200" y="145">Living room</text><text x="470" y="145">Kitchen</text><text x="670" y="100">Office</text><text x="670" y="245">Primary bedroom</text><text x="470" y="330">Bathroom</text><text x="200" y="330">Terrace</text><text x="200" y="445">Garage</text><text x="670" y="415">Pool</text></g></svg></div>
  <div class="pc rv"><p class="eyebrow">Selected room</p><h3 id="pt"></h3><p id="pd"></p><button class="btn" id="pj" type="button">Jump into this room ↗</button></div></div></div></section>
 
 <section class="s alt" id="gallery"><div class="wrap">
- <div class="head rv"><div><p class="eyebrow">Day / night gallery</p><h2>Change the light.<br>Keep the feeling.</h2></div><p>Drag across the exterior to compare day and night. Replace the demo pairs with matched professional photography.</p></div>
+ <div class="head rv"><div><p class="eyebrow">Day / night gallery</p><h2>Change the light.<br>Keep the feeling.</h2></div><p>Drag across the exterior to compare day and night. Each caption describes the photo beside it, and a tile appears only when its photo exists.</p></div>
  <div class="mos" id="mos"></div></div></section>
 
 <section class="s" id="neighbourhood"><div class="wrap two">
- <div class="amb rv"><video muted loop playsinline autoplay preload="metadata" aria-hidden="true"><source src="videos/aurelia-hero-day.mp4" type="video/mp4"></video><span>Ambient neighbourhood film · property reel fallback</span></div>
- <div class="rv"><p class="eyebrow">Around the house</p><h2 style="font-size:clamp(2rem,3.6vw,3.6rem)">Close to the city.<br>Set apart from it.</h2><p style="color:var(--muted);margin-top:16px">Karen offers a leafy address with everyday essentials and green space within reach. Distances are demonstration values. Verify them before publishing.</p>
+ <div class="amb rv"><video muted loop playsinline autoplay preload="metadata" aria-hidden="true"><source src="videos/aurelia-neighbourhood.mp4" type="video/mp4"></video><span>Ambient neighbourhood film</span></div>
+ <div class="rv"><p class="eyebrow">Around the house</p><h2 style="font-size:clamp(1.8rem,3.2vw,3rem)">Close to the city.<br>Set apart from it.</h2><p style="color:var(--muted);margin-top:16px">Karen offers a leafy address with everyday essentials and green space within reach. Distances are demonstration values. Verify them before publishing.</p>
  <ul class="dl"><li><span>Shopping and dining</span><strong>8 min</strong></li><li><span>International school</span><strong>12 min</strong></li><li><span>Nairobi National Park</span><strong>15 min</strong></li><li><span>Jomo Kenyatta Airport</span><strong>35 min</strong></li></ul></div></div></section>
 
 <section class="s alt" id="details"><div class="wrap two" style="align-items:start">
@@ -228,8 +269,8 @@ section.s{position:relative}section.s::before{content:'';position:absolute;top:0
  <div class="est rv"><p class="eyebrow">Illustrative estimate</p><h3 style="font-size:1.5rem">Monthly payment guide</h3><p style="color:var(--muted);font-size:.8rem;margin:8px 0 20px">Example only: 12% annual interest, 20-year term. Not a quote or financial advice.</p><label for="dp">Deposit: <output id="dpo">20%</output></label><input id="dp" type="range" min="10" max="50" step="5" value="20" style="width:100%;accent-color:var(--gold);margin-top:14px"><output id="mo" aria-live="polite"></output><p style="color:var(--muted);font-size:.72rem">Approximate monthly principal and interest</p></div></div></section>
 
 <section class="s" id="agent"><div class="wrap agent">
- <div class="ap rv"><span>DEMO AGENT PHOTO<br>Add a verified agent photo when available</span></div>
- <div class="rv"><p class="eyebrow">Your point of contact</p><h2 style="font-size:clamp(2rem,3.4vw,3.4rem)">A calmer way<br>to arrange a viewing.</h2><p style="color:var(--muted);margin:16px 0 20px;max-width:520px">Maya Wanjiku is the demo listing agent. Replace this note with the real agent’s verified profile and licence.</p>
+ <div class="ap rv"><img src="images/aurelia-agent.jpg" alt="Listing agent" loading="lazy" onerror="this.remove()"><span>DEMO AGENT PHOTO<br>Add images/aurelia-agent.jpg</span></div>
+ <div class="rv"><p class="eyebrow">Your point of contact</p><h2 style="font-size:clamp(1.8rem,3vw,2.9rem)">A calmer way<br>to arrange a viewing.</h2><p style="color:var(--muted);margin:16px 0 20px;max-width:520px">Maya Wanjiku is the demo listing agent. Replace this note with the real agent’s verified profile and licence.</p>
  <div class="row"><span>Agent</span><strong id="an"></strong></div><div class="row"><span>Licence</span><strong id="al"></strong></div>
  <div class="acts" style="margin-top:24px"><a class="btn" href="#booking">Request a viewing</a><a class="btn ghost" id="ac" href="#">Call the agent</a></div></div></div></section>
 
@@ -247,8 +288,10 @@ section.s{position:relative}section.s::before{content:'';position:absolute;top:0
  </form></div></section>
 
 <section class="s alt" id="visit"><div class="wrap vs">
- <div class="rv"><p class="eyebrow">Visit</p><h2 style="font-size:clamp(2rem,3.6vw,3.6rem)">Private address.<br>Personal welcome.</h2><div style="margin-top:24px;border-top:1px solid var(--bd)"><div class="row"><span>Location</span><strong>Karen, Nairobi, Kenya</strong></div><div class="row"><span>Address</span><strong>Shared after booking</strong></div><div class="row"><span>Viewing hours</span><strong id="vhr"></strong></div></div></div>
- <div class="map rv">Map placeholder<br>Replace with a verified lazy-loaded map link</div></div></section>
+ <div class="rv"><p class="eyebrow">Visit</p><h2 style="font-size:clamp(1.8rem,3.2vw,3rem)">Private address.<br>Personal welcome.</h2><div style="margin-top:24px;border-top:1px solid var(--bd)"><div class="row"><span>Location</span><strong>Karen, Nairobi, Kenya</strong></div><div class="row"><span>Address</span><strong>Shared after booking</strong></div><div class="row"><span>Viewing hours</span><strong id="vhr"></strong></div></div></div>
+ <div class="rv"><div class="mapbox"><span class="pin">Karen, Nairobi</span><iframe id="mapf" title="Map of Karen, Nairobi" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
+ <div class="mlinks"><a class="btn" id="mdir" href="#" target="_blank" rel="noopener">Get directions ↗</a><a class="btn ghost" id="mopen" href="#" target="_blank" rel="noopener">Open in Google Maps</a></div>
+ <p class="mnote">The map shows the Karen area only. The exact address is shared when you book a viewing.</p><noscript><p class="mnote"><a href="https://www.google.com/maps/search/?api=1&query=Karen,+Nairobi,+Kenya">View Karen on Google Maps</a></p></noscript></div></div></section>
 </main>
 
 <footer><div class="wrap"><div class="fg"><div><b>Aurelia House</b><p>Fictional demo listing. Replace all property, agent, media and contact data before publication.</p></div><div><b>Explore</b><a href="#walkthrough">Walk-through</a><a href="#gallery">Gallery</a><a href="#details">Details</a><a href="#faq">FAQ</a></div><div><b>Contact</b><a id="fp" href="#"></a><a id="fe" href="#"></a><a href="#booking">Book a private viewing</a></div></div>
@@ -261,32 +304,39 @@ const CONFIG={
  property:{name:'Aurelia House — Demo Listing',city:'Karen, Nairobi, Kenya',price:'KES 85,000,000',beds:'5',baths:'5.5',internalArea:'Approx. 620 sqm',plotSize:'Approx. 1,200 sqm',year:'2024',cars:'2 garage + 2 driveway',priceNumber:85000000},
  agent:{name:'Maya Wanjiku — Demo Agent',licence:'DEMO-LICENCE-001',phone:'+254 700 000 000',whatsapp:'254700000000',email:'viewings@example.com'},
  viewingHours:'Mon–Fri 9:00am–5:00pm · Sat 10:00am–3:00pm · Sun by appointment',
+ map:{query:'Karen, Nairobi, Kenya',label:'Karen, Nairobi'}, // area only. To show the exact home later, replace query with its address or coordinates
  web3formsAccessKey:'[TODO — add a public Web3Forms access key before launch]',
- media:{heroDay:'images/aurelia-exterior-day.jpg',heroNight:'images/aurelia-exterior-night.jpg',livingDay:'images/aurelia-living-day.jpg',kitchenDay:'images/aurelia-kitchen-day.jpg',poolDay:'images/aurelia-terrace.jpg',missing:'Replace with local image or managed media URL'},
- /* image = day photo, night = same viewpoint at night (falls back to the day photo if missing). spots = [x%, y%, label] */
+ media:{heroDay:'images/aurelia-exterior-day.jpg',heroNight:'images/aurelia-exterior-night.jpg',livingDay:'images/aurelia-living-day.jpg',kitchenDay:'images/aurelia-kitchen-day.jpg',poolDay:'images/aurelia-terrace.jpg'},
+ /* RULES FOR ROOMS
+    - Every room points to its OWN photo. If that file is missing, a "photo coming soon" panel shows. A different room's photo is never reused.
+    - image = day photo. night = same viewpoint at night (optional, falls back to the day photo of the SAME room).
+    - focus = [x,y] where 0.5 keeps the centre; shift it to keep the key feature in frame on narrow screens.
+    - spots = [x%, y%, label] measured on the PHOTO ITSELF (0,0 = top-left, 100,100 = bottom-right). Add them only after checking what the photo shows.
+    - description and size must describe what the photo really shows. Edit them to match. */
  rooms:[
-  {id:'living',name:'Living Room',image:'images/aurelia-living-day.jpg',night:'images/aurelia-living-day.jpg',size:'Approx. 86 sqm',description:'Double-height space with floor-to-ceiling glass and a sculpted fireplace.',spots:[[28,42,'Floor-to-ceiling glass'],[68,58,'Sculpted fireplace']]},
-  {id:'kitchen',name:'Kitchen',image:'images/aurelia-kitchen-day.jpg',night:'images/aurelia-kitchen-day.jpg',size:'Approx. 34 sqm',description:'Marble island, hidden appliances and a chef-grade range.',spots:[[40,60,'Marble island'],[72,38,'Chef-grade range']]},
-  {id:'bedroom',name:'Primary Bedroom',image:'images/aurelia-living-day.jpg',night:'images/aurelia-living-day.jpg',size:'Approx. 42 sqm',description:'A private retreat with a walk-in wardrobe and garden views.',spots:[[30,50,'Walk-in wardrobe'],[70,40,'Garden views']]},
-  {id:'bathroom',name:'Bathroom',image:'images/aurelia-kitchen-day.jpg',night:'images/aurelia-kitchen-day.jpg',size:'Approx. 14 sqm',description:'Stone-clad spa bath and a rainfall shower.',spots:[[35,55,'Stone spa bath'],[70,35,'Rainfall shower']]},
-  {id:'office',name:'Home Office',image:'images/aurelia-living-day.jpg',night:'images/aurelia-living-day.jpg',size:'Approx. 18 sqm',description:'Quiet, bright and built for focus.',spots:[[45,55,'Built-in desk'],[75,40,'Natural light']]},
-  {id:'pool',name:'Terrace and Pool',image:'images/aurelia-terrace.jpg',night:'images/aurelia-terrace.jpg',size:'Approx. 110 sqm',description:'Sunset dining and a lit infinity pool.',spots:[[35,62,'Infinity pool'],[72,45,'Outdoor dining']]},
-  {id:'garage',name:'Garage',image:'images/aurelia-kitchen-day.jpg',night:'images/aurelia-kitchen-day.jpg',size:'Approx. 52 sqm',description:'Space for two cars, with EV charging provision.',spots:[[40,55,'Two-car bay'],[72,42,'EV charging provision']]}
+  {id:'living',name:'Living Room',image:'images/aurelia-living-day.jpg',night:'images/aurelia-living-night.jpg',focus:[.5,.5],size:'Approx. 86 sqm',description:'Double-height space with floor-to-ceiling glass and a sculpted fireplace.',spots:[[24,40,'Floor-to-ceiling glass'],[49,70,'Sculpted fireplace']]},
+  {id:'kitchen',name:'Kitchen',image:'images/aurelia-kitchen-day.jpg',night:'images/aurelia-kitchen-night.jpg',focus:[.5,.5],size:'Approx. 34 sqm',description:'Marble island, hidden appliances and a chef-grade range.',spots:[]},
+  {id:'bedroom',name:'Primary Bedroom',image:'images/aurelia-bedroom.jpg',night:'images/aurelia-bedroom-night.jpg',focus:[.5,.5],size:'Approx. 42 sqm',description:'A private retreat with a walk-in wardrobe and garden views.',spots:[]},
+  {id:'bathroom',name:'Bathroom',image:'images/aurelia-bathroom.jpg',night:'images/aurelia-bathroom-night.jpg',focus:[.5,.5],size:'Approx. 14 sqm',description:'Stone-clad spa bath and a rainfall shower.',spots:[]},
+  {id:'office',name:'Home Office',image:'images/aurelia-office.webp',night:'images/aurelia-office-night.webp',focus:[.5,.5],size:'Approx. 18 sqm',description:'Quiet, bright and built for focus.',spots:[]},
+  {id:'pool',name:'Terrace and Pool',image:'images/aurelia-terrace.jpg',night:'images/aurelia-terrace-night.jpg',focus:[.5,.5],size:'Approx. 110 sqm',description:'Sunset dining and a lit infinity pool.',spots:[]},
+  {id:'garage',name:'Garage',image:'images/aurelia-garage.jpg',night:'images/aurelia-garage-night.jpg',focus:[.5,.5],size:'Approx. 52 sqm',description:'Space for two cars, with EV charging provision.',spots:[]}
  ]
 };
 /* ===================== HELPERS ===================== */
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],R=CONFIG.rooms,N=R.length,P=CONFIG.property,A=CONFIG.agent;
 const reduced=matchMedia('(prefers-reduced-motion:reduce)').matches,root=document.documentElement;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target)}}),{threshold:.12});
 const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
 const wa=t=>`https://wa.me/${A.whatsapp}?text=${encodeURIComponent(t)}`;
 $('#hw').href=wa("Hello, I'd like to view Aurelia House.");$('#ac').href=$('#fp').href='tel:'+A.phone.replace(/\s/g,'');$('#fp').textContent=A.phone;$('#fe').href='mailto:'+A.email;$('#fe').textContent=A.email;
 $('#an').textContent=A.name;$('#al').textContent=A.licence;$('#vhr').textContent=CONFIG.viewingHours;$('#vh').textContent='Viewing hours: '+CONFIG.viewingHours;$('#yr').textContent=new Date().getFullYear();
 $('#spec').innerHTML=[['Price',P.price],['Bedrooms',P.beds],['Bathrooms',P.baths],['Internal area',P.internalArea],['Plot size',P.plotSize],['Year built',P.year],['Parking',P.cars]].map(r=>`<div class="row"><span>${r[0]}</span><strong>${r[1]}</strong></div>`).join('');
 /* ===================== DAY / NIGHT (circular reveal) ===================== */
-let mode=store.get('aurelia-mode')||((new Date().getHours()>=6&&new Date().getHours()<18)?'day':'night');
+let mode=root.dataset.mode||'night';
 function paint(m){mode=m;root.dataset.mode=m;const t=$('#tg');t.textContent=m==='day'?'☾':'☼';t.setAttribute('aria-label',m==='day'?'Switch to night mode':'Switch to day mode');
- $$('.hb video').forEach(v=>{const p=v.classList.contains(m==='day'?'d':'n')?v.play():v.pause();if(p&&p.catch)p.catch(()=>{})});if(window.__scene)window.__scene(m);if(window.__rooms)window.__rooms()}
+ $$('.hb video').forEach(v=>{const p=v.play();if(p&&p.catch)p.catch(()=>{})});if(window.__scene)window.__scene(m);if(window.__rooms)window.__rooms()}
 paint(mode);
 $('#tg').addEventListener('click',e=>{const next=mode==='day'?'night':'day';store.set('aurelia-mode',next);const r=e.currentTarget.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;
  if(!document.startViewTransition||reduced){paint(next);return}
@@ -296,28 +346,39 @@ $$('.hb video source').forEach(s=>s.addEventListener('error',()=>s.parentElement
 $('#mn').addEventListener('click',()=>{const o=$('#mm').classList.toggle('open');$('#mn').setAttribute('aria-expanded',o)});
 $('#mm').addEventListener('click',e=>{if(e.target.tagName==='A')$('#mm').classList.remove('open')});
 /* ===================== WALK-THROUGH ===================== */
-const walk=$('#walkthrough'),stage=$('#stage');walk.style.setProperty('--n',N);$('#rt').textContent=String(N).padStart(2,'0');
-stage.insertAdjacentHTML('afterbegin',R.map((r,i)=>`<img class="im" id="im${i}" alt="${r.name}" decoding="async">`).join(''));
-const src=(r)=>mode==='night'&&r.night?r.night:r.image;
-function load(i){const r=R[i],im=$('#im'+i);if(!im)return;const s=src(r);if(im.dataset.s===s)return;im.dataset.s=s;im.onerror=()=>{if(im.src.indexOf(r.image)<0){im.src=r.image}else{im.style.visibility='hidden'}};im.src=s}
+const walk=$('#walkthrough'),sv=$('#sv');walk.style.setProperty('--n',N);$('#rt').textContent=String(N).padStart(2,'0');
+sv.insertAdjacentHTML('afterbegin',R.map((r,i)=>{const f=r.focus||[.5,.5];return `<img class="im" id="im${i}" alt="${r.name}" decoding="async" style="object-position:${f[0]*100}% ${f[1]*100}%">`}).join(''));
+const src=r=>mode==='night'&&r.night?r.night:r.image;
 let cur=-1,EX=0;
-function setRoom(i){if(i===cur)return;cur=i;const r=R[i];[i-1,i,i+1].forEach(k=>k>=0&&k<N&&load(k));$$('.stage .im').forEach((im,k)=>im.classList.toggle('on',k===i));
+/* load a room photo; night falls back to the same room's day photo; if that is missing too, mark it failed (never another room's photo) */
+function load(i){const r=R[i],im=$('#im'+i);if(!im)return;const s=src(r);if(im.dataset.s===s)return;im.dataset.s=s;delete im.dataset.fail;delete im.dataset.tried;im.style.visibility='';
+ im.onload=()=>{if(i===cur)sync()};
+ im.onerror=()=>{if(s!==r.image&&!im.dataset.tried){im.dataset.tried=1;im.dataset.s=r.image;im.src=r.image}else{im.dataset.fail=1;im.style.visibility='hidden';console.warn('Aurelia: missing photo for',r.name,r.image);if(i===cur)sync()}};
+ im.src=s}
+/* hotspots are placed on the PHOTO, not the screen, so captions stay on the feature at every screen size */
+function placeSpots(){const box=$('#spots'),im=$('#im'+cur);box.innerHTML='';if(!im||im.dataset.fail||!im.naturalWidth)return;
+ const r=R[cur],w=sv.clientWidth,h=sv.clientHeight,iw=im.naturalWidth,ih=im.naturalHeight,s=Math.max(w/iw,h/ih),dw=iw*s,dh=ih*s,f=r.focus||[.5,.5],ox=(w-dw)*f[0],oy=(h-dh)*f[1];
+ box.innerHTML=r.spots.map(sp=>{const x=ox+sp[0]/100*dw,y=oy+sp[1]/100*dh;if(x<14||y<14||x>w-14||y>h-14)return '';const flip=x>w*.6;
+  return `<button class="spot${flip?' f':''}" type="button" style="${flip?'right:'+(w-x)+'px':'left:'+x+'px'};top:${y}px"><i></i><span>${sp[2]}</span></button>`}).join('')}
+function sync(){const im=$('#im'+cur),bad=!im||im.dataset.fail;$('#phold').hidden=!bad;$('#phn').innerHTML=R[cur].name+'<br>Photo coming soon';placeSpots()}
+function setRoom(i){if(i===cur)return;cur=i;const r=R[i];[i-1,i,i+1].forEach(k=>k>=0&&k<N&&load(k));$$('.sv .im').forEach((im,k)=>im.classList.toggle('on',k===i));
  $('#rn').textContent=String(i+1).padStart(2,'0');$('#rs').textContent=r.size;$('#rname').textContent=r.name;$('#rdesc').textContent=r.description;
  $$('#rail button').forEach((b,k)=>{b.classList.toggle('on',k===i);b.setAttribute('aria-current',k===i)});
- $('#spots').innerHTML=r.spots.map(s=>`<button class="spot" type="button" style="left:${s[0]}%;top:${s[1]}%"><i></i><span>${s[2]}</span></button>`).join('');
- $$('.pr').forEach(p=>p.classList.toggle('on',p.dataset.room===r.id));$('#pt').textContent=r.name;$('#pd').textContent=r.description+' '+r.size+'.'}
-window.__rooms=()=>{R.forEach((r,i)=>{const im=$('#im'+i);if(im)im.dataset.s=''});[cur-1,cur,cur+1].forEach(k=>k>=0&&k<N&&load(k))};
+ $$('.pr').forEach(p=>p.classList.toggle('on',p.dataset.room===r.id));$('#pt').textContent=r.name;$('#pd').textContent=r.description+' '+r.size+'.';sync()}
+window.__rooms=()=>{R.forEach((r,i)=>{const im=$('#im'+i);if(im)im.dataset.s=''});if(cur>=0)[cur-1,cur,cur+1].forEach(k=>k>=0&&k<N&&load(k))};
+new ResizeObserver(()=>placeSpots()).observe(sv);
 $('#rail').innerHTML=R.map((r,i)=>`<li><button type="button" data-i="${i}"><span>${r.name}</span></button></li>`).join('');
 function goRoom(i){const y=walk.offsetTop+(i/(N-1))*(walk.offsetHeight-innerHeight);scrollTo({top:y+2,behavior:reduced?'auto':'smooth'})}
 $('#rail').addEventListener('click',e=>{const b=e.target.closest('button');if(b)goRoom(+b.dataset.i)});
-$$('.pr').forEach(p=>p.addEventListener('click',()=>{const i=R.findIndex(r=>r.id===p.dataset.room);if(i>=0){setRoom(i);$('#pj').dataset.i=i}}));
-$('#pj').addEventListener('click',()=>goRoom(cur));
-addEventListener('keydown',e=>{const rc=walk.getBoundingClientRect();if(rc.top>0||rc.bottom<innerHeight||/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))return;if(e.key==='ArrowRight'||e.key==='ArrowDown'){e.preventDefault();goRoom(Math.min(N-1,cur+1))}if(e.key==='ArrowLeft'||e.key==='ArrowUp'){e.preventDefault();goRoom(Math.max(0,cur-1))}});
+$$('.pr').forEach(p=>p.addEventListener('click',()=>{const i=R.findIndex(r=>r.id===p.dataset.room);if(i>=0)goRoom(i)}));
+$('#pj').addEventListener('click',()=>goRoom(Math.max(0,cur)));
+/* left/right arrows only, so up/down keep scrolling the page normally */
+addEventListener('keydown',e=>{const rc=walk.getBoundingClientRect();if(rc.top>0||rc.bottom<innerHeight||/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))return;if(e.key==='ArrowRight'){e.preventDefault();goRoom(Math.min(N-1,cur+1))}if(e.key==='ArrowLeft'){e.preventDefault();goRoom(Math.max(0,cur-1))}});
 function onScroll(){$('#pg').style.transform=`scaleX(${scrollY/Math.max(1,document.body.scrollHeight-innerHeight)})`;
  const rc=walk.getBoundingClientRect(),p=clamp(-rc.top/Math.max(1,rc.height-innerHeight),0,1);EX=p*(N-1);setRoom(Math.round(EX))}
-addEventListener('scroll',onScroll,{passive:true});setRoom(0);onScroll();
-/* ===================== THREE.JS HALL ===================== */
-(function(){const cv=$('#cv');if(!window.THREE||reduced){cv.remove();return}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+/* ===================== OPTIONAL 3D HALL (desktop only, very faint) ===================== */
+(function(){const cv=$('#cv');if(!window.THREE||reduced||!matchMedia('(min-width:901px)').matches){cv.remove();return}
  try{const rd=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});rd.setPixelRatio(Math.min(devicePixelRatio||1,2));
  const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(54,1,.1,100);sc.fog=new THREE.Fog(0x17151a,9,34);
  const hemi=new THREE.HemisphereLight(0xffe6b2,0x26202a,1.4),warm=new THREE.PointLight(0xf1c866,8,18);warm.position.set(0,3.3,2);sc.add(hemi,warm);
@@ -329,32 +390,36 @@ addEventListener('scroll',onScroll,{passive:true});setRoom(0);onScroll();
   const d=new THREE.Mesh(new THREE.BoxGeometry(2.45,3.45,.1),new THREE.MeshStandardMaterial({color:0x17151a,roughness:.3,emissive:0x5e3b12,emissiveIntensity:.5}));d.position.set(0,1.9,z-.12);
   const l=new THREE.PointLight(0xf1d98a,2.2,5);l.position.set(0,2.1,z+.6);sc.add(fr,d,l);doors.push(d)});
  window.__scene=m=>{const day=m==='day';hemi.intensity=day?2.6:1.2;warm.intensity=day?2:8;fl.color.setHex(day?0xcdbb94:0x211d18);wl.color.setHex(day?0xe3d5b3:0x392f27);sc.fog.color.setHex(day?0xe9dcbc:0x17151a)};window.__scene(mode);
- const sh=cv.parentElement;function rs(){const w=sh.clientWidth,h=sh.clientHeight;if(!w||!h)return;rd.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}new ResizeObserver(rs).observe(sh);rs();
- let run=true,z=7.8;new IntersectionObserver(e=>{run=e[0].isIntersecting;if(run)loop()}).observe(sh);document.addEventListener('visibilitychange',()=>{run=!document.hidden;if(run)loop()});
+ function rs(){const w=sv.clientWidth,h=sv.clientHeight;if(!w||!h)return;rd.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}new ResizeObserver(rs).observe(sv);rs();
+ let run=true,z=7.8;new IntersectionObserver(e=>{run=e[0].isIntersecting;if(run)loop()}).observe(sv);document.addEventListener('visibilitychange',()=>{run=!document.hidden;if(run)loop()});
  function loop(){if(!run)return;z+=(7.8-EX*4.25-z)*.08;cam.position.set(0,2.45+Math.sin(EX*Math.PI)*.13,z);cam.lookAt(0,2.05,z-9);
   doors.forEach((d,i)=>{const o=clamp(1-Math.abs(EX-i)*.95,0,1);d.rotation.y=o*.92;d.position.x=Math.sin(d.rotation.y)*1.18});rd.render(sc,cam);requestAnimationFrame(loop)}loop();
  }catch(e){cv.remove()}})();
-/* ===================== GALLERY MOSAIC ===================== */
-(function(){const m=CONFIG.media,fb=(a,b)=>`onerror="this.onerror=null;this.src='${b}'"`;
- const fig=(s,c,f)=>`<figure class="rv"><img src="${s}" alt="${c}" loading="lazy" decoding="async" ${f?fb(0,f):'onerror="this.remove()"'}><figcaption>${c}</figcaption></figure>`;
- $('#mos').innerHTML=fig(m.livingDay,'Living room · daylight','images/aurelia-living-day.jpg')+
- `<div class="cmp rv" id="cmp"><img src="${m.heroDay}" alt="Exterior in daylight" loading="lazy" ${fb(0,'images/aurelia-hero-day.svg')}><img class="nt" src="${m.heroNight}" alt="Exterior at night" loading="lazy" ${fb(0,'images/aurelia-hero-night.svg')}><div class="lb"><span>Day</span><span>Night</span></div><span class="kn" aria-hidden="true">⇄</span><input type="range" min="0" max="100" value="50" aria-label="Compare day and night exterior"></div>`+
- fig(m.poolDay,'Terrace and pool','images/aurelia-terrace.jpg')+fig(m.kitchenDay,'Kitchen · daylight')+fig(R[2].image,'Primary bedroom')+fig(R[3].image,'Bathroom');
- const c=$('#cmp');c.querySelector('input').addEventListener('input',e=>c.style.setProperty('--p',e.target.value+'%'))})();
+/* ===================== GALLERY (a tile is removed if its photo is missing; captions match the file) ===================== */
+(function(){const m=CONFIG.media,rm=`onerror="this.closest('figure').remove()"`;
+ const fig=(s,c,big)=>`<figure class="rv${big?' big':''}"><img src="${s}" alt="${c}" loading="lazy" decoding="async" ${rm}><figcaption>${c}</figcaption></figure>`;
+ $('#mos').innerHTML=fig(m.livingDay,'Living room · daylight',1)+
+ `<div class="cmp rv" id="cmp"><img src="${m.heroDay}" alt="Exterior in daylight" loading="lazy" onerror="this.onerror=null;this.src='images/aurelia-hero-day.jpg'"><img class="nt" src="${m.heroNight}" alt="Exterior at night" loading="lazy" onerror="this.onerror=null;this.src='images/aurelia-hero-night.jpg'"><div class="lb"><span>Day</span><span>Night</span></div><span class="kn" aria-hidden="true">⇄</span><input type="range" min="0" max="100" value="50" aria-label="Compare day and night exterior"></div>`+
+ fig(m.kitchenDay,'Kitchen · daylight')+fig(m.poolDay,'Terrace and pool')+fig(R[2].image,'Primary bedroom')+fig(R[3].image,'Bathroom');
+ const c=$('#cmp');c.querySelector('input').addEventListener('input',e=>c.style.setProperty('--p',e.target.value+'%'));
+ $$('#mos .rv').forEach(el=>io.observe(el))})();
+/* ===================== MAP ===================== */
+(function(){const q=encodeURIComponent(CONFIG.map.query);$('#mapf').src=`https://www.google.com/maps?q=${q}&z=14&output=embed`;
+ $('#mdir').href=`https://www.google.com/maps/dir/?api=1&destination=${q}`;$('#mopen').href=`https://www.google.com/maps/search/?api=1&query=${q}`;$('.mapbox .pin').textContent=CONFIG.map.label})();
 /* ===================== ESTIMATE ===================== */
 function est(){const d=+$('#dp').value,p=P.priceNumber*(1-d/100),r=.12/12,n=240,pay=p*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);$('#dpo').textContent=d+'%';$('#mo').textContent='KES '+Math.round(pay).toLocaleString('en-KE')}$('#dp').addEventListener('input',est);est();
 /* ===================== BOOKING ===================== */
 const sts=$$('.st'),bars=$$('.bs i');let step=0;const labels=['Viewing type','Date and time','Your details'];
 function show(n){step=n;sts.forEach((s,i)=>s.classList.toggle('on',i===n));bars.forEach((b,i)=>b.classList.toggle('on',i<=Math.min(n,2)));$('#sl').textContent=n<3?`Step ${n+1} of 3 · ${labels[n]}`:'Request ready'}
 $$('[data-n]').forEach(b=>b.addEventListener('click',()=>{if(step===1&&!$('#vd').value){$('#vd').focus();return}show(step+1)}));$$('[data-p]').forEach(b=>b.addEventListener('click',()=>show(step-1)));
-$('#vd').min=new Date().toISOString().split('T')[0];
+const td=new Date();$('#vd').min=`${td.getFullYear()}-${String(td.getMonth()+1).padStart(2,'0')}-${String(td.getDate()).padStart(2,'0')}`;
 $('#bf').addEventListener('submit',async e=>{e.preventDefault();const n=$('#nm').value.trim(),p=$('#ph').value.trim();if(!n||!p||!$('#cn').checked){$('#er').hidden=false;return}$('#er').hidden=true;
  const v=$('input[name=viewing]:checked').value,txt=`Hello ${A.name.split(' ')[0]}, I would like to request a viewing of Aurelia House.\n\nViewing type: ${v}\nPreferred date: ${$('#vd').value}\nPreferred time: ${$('#vt').value}\nName: ${n}\nPhone: ${p}\nEmail: ${$('#em').value||'Not provided'}\nMessage: ${$('#ms').value||'None'}`;
  $('#fw').href=wa(txt);let sent=false;const key=CONFIG.web3formsAccessKey;
  if(key&&key.charAt(0)!=='['){try{const d=new FormData($('#bf'));d.append('access_key',key);d.append('subject','Viewing request: Aurelia House');sent=(await (await fetch('https://api.web3forms.com/submit',{method:'POST',body:d})).json()).success}catch(x){}}
  $('#okt').textContent=sent?'Thank you. Your request has been sent. You can also message the agent directly.':'Your viewing brief is ready. Use the button to send it on WhatsApp.';show(3)});
 /* ===================== REVEAL + GLOW ===================== */
-const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target)}}),{threshold:.12});$$('.rv').forEach(el=>io.observe(el));
+$$('.rv').forEach(el=>io.observe(el));
 if(matchMedia('(hover:hover)').matches&&!reduced){const g=$('#glow');addEventListener('pointermove',e=>{g.style.opacity=1;g.style.transform=`translate(${e.clientX}px,${e.clientY}px)`},{passive:true})}
 </script>
 </body>
