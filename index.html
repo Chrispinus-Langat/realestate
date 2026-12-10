@@ -170,7 +170,7 @@ footer{padding:60px 0 24px;background:#070708;color:#e6d5b1}.fg{display:grid;gri
  .stats b{color:var(--gt);font-size:1.02rem}
  /* WALK-THROUGH: photo on top at 3:2, text below, nothing laid over the picture */
  .walk{height:calc((var(--n) + 1) * 62svh)}
- .stage{height:100svh;min-height:620px;display:flex;flex-direction:column;padding-top:68px}
+ .stage{height:100svh;min-height:620px;display:flex;flex-direction:column;padding-top:68px;overflow:visible}
  .stage::after{display:none}
  .sv{position:relative;inset:auto;flex:none;width:100%;aspect-ratio:3/2}
  .sv .im.on{animation:none}
@@ -180,7 +180,7 @@ footer{padding:60px 0 24px;background:#070708;color:#e6d5b1}.fg{display:grid;gri
  .rail li{min-width:0}.rail button{width:100%;min-height:40px;padding:6px 0;justify-content:flex-start;align-items:flex-start;gap:5px;font-size:.58rem;line-height:1.15;text-align:left;flex-direction:column-reverse}
  .rail button span{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rail button::after,.rail button.on::after{width:100%}
  .hud{position:static;padding:10px 0 16px;flex:1;justify-content:flex-start}.hud .wrap{flex-direction:column;align-items:stretch;gap:10px}
- .rc{max-width:none;width:100%;background:rgba(255,255,255,.05);backdrop-filter:none;box-shadow:none}.rc h3{font-size:clamp(1.6rem,7.5vw,2.2rem)}
+ .rc{max-width:none;width:100%;max-height:none;overflow:visible;background:rgba(255,255,255,.05);backdrop-filter:none;box-shadow:none}.rc h3{font-size:clamp(1.6rem,7.5vw,2.2rem)}.rc p{white-space:normal;overflow:visible;overflow-wrap:anywhere}
  .hud .wrap>p{font-size:.58rem!important;letter-spacing:.08em!important}
  .spot span{font-size:.6rem;padding:4px 9px;max-width:140px;overflow:hidden;text-overflow:ellipsis}.spot i{width:15px;height:15px}
  #glow{display:none}}
