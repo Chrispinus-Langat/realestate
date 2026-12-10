@@ -72,7 +72,7 @@ html[data-mode=night] .stars{opacity:1}
 section.s{padding:120px 0;position:relative}.alt{background:var(--surface)}
 section.s::before{content:'';position:absolute;top:0;left:max(20px,calc((100% - 1180px)/2));right:max(20px,calc((100% - 1180px)/2));height:1px;background:var(--line);opacity:.18}
 .head{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:48px}.head>p{max-width:380px;color:var(--muted);font-size:.9rem;line-height:1.8}
-.rv{opacity:0;transform:translateY(24px);transition:opacity .9s,transform .9s}.rv.on{opacity:1;transform:none}
+.rv{opacity:1;transform:none;transition:opacity .9s,transform .9s}.rv.on{opacity:1;transform:none}
 /* walk-through */
 .walk{height:calc((var(--n) + 1) * 68vh);position:relative}
 .stage{position:sticky;top:0;height:min(92svh,900px);overflow:hidden;background:#0b0b0c;color:#fff6e0}
@@ -400,10 +400,11 @@ addEventListener('scroll',onScroll,{passive:true});onScroll();
   doors.forEach((d,i)=>{const o=clamp(1-Math.abs(EX-i)*.95,0,1);d.rotation.y=o*.92;d.position.x=Math.sin(d.rotation.y)*1.18});rd.render(sc,cam);requestAnimationFrame(loop)}loop();
  }catch(e){cv.remove()}})();
 /* ===================== GALLERY (a tile is removed if its photo is missing; captions match the file) ===================== */
-(function(){const m=CONFIG.media,rm=`onerror="this.closest('figure').remove()"`;
- const fig=(s,c,big)=>`<figure class="rv${big?' big':''}"><img src="${s}" alt="${c}" loading="lazy" decoding="async" ${rm}><figcaption>${c}</figcaption></figure>`;
+(function(){const m=CONFIG.media,origin='https://realestate-sigma-ivory.vercel.app/';
+ const remote=s=>s.startsWith('http')?s:origin+s;
+ const fig=(s,c,big)=>`<figure class="rv${big?' big':''}"><img src="${s}" data-fallback="${remote(s)}" alt="${c}" loading="eager" decoding="async" onerror="this.onerror=null;this.src=this.dataset.fallback"><figcaption>${c}</figcaption></figure>`;
  $('#mos').innerHTML=fig(m.livingDay,'Living room · daylight',1)+
- `<div class="cmp rv" id="cmp"><img src="${m.heroDay}" alt="Exterior in daylight" loading="lazy" onerror="this.onerror=null;this.src='images/aurelia-hero-day.jpg'"><img class="nt" src="${m.heroNight}" alt="Exterior at night" loading="lazy" onerror="this.onerror=null;this.src='images/aurelia-hero-night.jpg'"><div class="lb"><span>Day</span><span>Night</span></div><span class="kn" aria-hidden="true">⇄</span><input type="range" min="0" max="100" value="50" aria-label="Compare day and night exterior"></div>`+
+ `<div class="cmp rv" id="cmp"><img src="${m.heroDay}" data-fallback="${remote(m.heroDay)}" alt="Exterior in daylight" loading="eager" onerror="this.onerror=null;this.src=this.dataset.fallback"><img class="nt" src="${m.heroNight}" data-fallback="${remote(m.heroNight)}" alt="Exterior at night" loading="eager" onerror="this.onerror=null;this.src=this.dataset.fallback"><div class="lb"><span>Day</span><span>Night</span></div><span class="kn" aria-hidden="true">⇄</span><input type="range" min="0" max="100" value="50" aria-label="Compare day and night exterior"></div>`+
  fig(m.kitchenDay,'Kitchen · daylight')+fig(m.poolDay,'Terrace and pool')+fig(R[2].image,'Primary bedroom')+fig(R[3].image,'Bathroom');
  const c=$('#cmp');c.querySelector('input').addEventListener('input',e=>c.style.setProperty('--p',e.target.value+'%'));
  $$('#mos .rv').forEach(el=>io.observe(el))})();
